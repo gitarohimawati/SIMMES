@@ -10,6 +10,14 @@ use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
+    public function index()
+    {
+        return view('manajemen.pengguna.index', [
+            'pending' => User::where('status', 'pending')->latest()->get(),
+            'active'  => User::where('status', 'aktif')->orderBy('name')->get(),
+        ]);
+    }
+
     public function create()
     {
         return view('manajemen.pengguna.form');
@@ -30,8 +38,10 @@ class UserController extends Controller
             'whatsapp'      => ['nullable', 'string', 'max:20'],
         ]);
 
-        $data['password'] = Hash::make($data['password']);
-        $data['status']   = $data['status'] ?? 'aktif';
+        $data['password']    = Hash::make($data['password']);
+        $data['status']      = 'aktif';
+        $data['approved_at'] = now();
+        $data['approved_by'] = auth()->id();
 
         User::create($data);
 
@@ -69,12 +79,44 @@ class UserController extends Controller
         return $this->redirectBack($request, $data['role'], 'Data pengguna berhasil diperbarui.');
     }
 
+    public function destroy(User $user)
+    {
+        abort_if($user->is(auth()->user()), 422, 'Akun yang sedang digunakan tidak dapat dihapus.');
+        $name = $user->name;
+        $user->delete();
+
+        return back()->with('ok', "Pengguna {$name} berhasil dihapus.");
+    }
+
+    public function approve(Request $request, User $user)
+    {
+        $data = $request->validate([
+            'role' => ['required', Rule::in(['teknisi', 'manajemen'])],
+        ]);
+
+        $user->update([
+            'role'        => $data['role'],
+            'status'      => 'aktif',
+            'approved_at' => now(),
+            'approved_by' => auth()->id(),
+        ]);
+
+        return back()->with('ok', "{$user->name} disetujui sebagai {$data['role']}.");
+    }
+
+    public function reject(User $user)
+    {
+        $user->update(['status' => 'ditolak']);
+
+        return back()->with('ok', "Pendaftaran pengguna {$user->name} telah ditolak.");
+    }
+
     private function redirectBack(Request $request, string $role, string $message)
     {
         $route = ($request->input('from') === 'teknisi' || $role === 'teknisi')
             ? route('manajemen.teknisi.index')
             : route('manajemen.pengguna.index');
 
-        return redirect($route)->with('success', $message);
+        return redirect($route)->with('ok', $message)->with('success', $message);
     }
 }
