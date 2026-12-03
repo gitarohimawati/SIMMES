@@ -33,7 +33,7 @@
   *, *::before, *::after { box-sizing: border-box; }
   html, body { min-height: 100%; margin: 0; }
   body {
-    background: #fbf9f8;
+    background: #ffffff;
     color: var(--slate-900);
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     position: relative;
@@ -50,77 +50,7 @@
     justify-content: center;
     overflow: hidden;
     padding: 32px 20px;
-    background: #ffffff;
-  }
-
-  /* SVG Artwork Latar Belakang Merah & Putih */
-  .bg-art {
-    position: absolute;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .wave-top-left {
-    top: 0;
-    left: 0;
-    width: clamp(260px, 45vw, 560px);
-    height: clamp(220px, 40vh, 440px);
-    animation: driftWaveA 14s ease-in-out infinite;
-    filter: drop-shadow(0 12px 28px rgba(220, 38, 38, 0.16));
-  }
-  .wave-bottom-right {
-    bottom: 0;
-    right: 0;
-    width: clamp(320px, 50vw, 700px);
-    height: clamp(250px, 44vh, 520px);
-    animation: driftWaveB 16s ease-in-out infinite;
-    filter: drop-shadow(0 -10px 28px rgba(220, 38, 38, 0.14));
-  }
-
-  @keyframes driftWaveA {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(-6px, 6px); }
-  }
-  @keyframes driftWaveB {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(6px, -6px); }
-  }
-
-  /* Aksen Dekoratif Geometris (Garis Diagonal & Titik-Titik) */
-  .deco {
-    position: absolute;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .deco-tr-circle {
-    top: 4%;
-    right: 28%;
-    width: clamp(50px, 6.5vw, 80px);
-    height: clamp(50px, 6.5vw, 80px);
-  }
-  .deco-tr-dots {
-    top: 6%;
-    right: 4%;
-    width: 90px;
-    height: 45px;
-  }
-  .deco-bl-circle {
-    bottom: 16%;
-    left: 3%;
-    width: clamp(60px, 7vw, 90px);
-    height: clamp(60px, 7vw, 90px);
-  }
-  .deco-bl-dots {
-    bottom: 4%;
-    left: 4%;
-    width: 90px;
-    height: 45px;
-  }
-  .deco-bc-circle {
-    bottom: 6%;
-    left: 38%;
-    width: 64px;
-    height: 64px;
-    opacity: 0.7;
+    background: transparent;
   }
 
   /* Kotak Form Utama */
@@ -272,9 +202,12 @@
   .alt a { color: var(--red-600); text-decoration: none; font-weight: 700; transition: color .15s; }
   .alt a:hover { color: var(--red-800); text-decoration: underline; }
 
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
+    .auth {
+      padding: 28px 16px 120px;
+    }
     .wrap {
-      padding: 30px 22px;
+      padding: 28px 20px;
       border-radius: 16px;
     }
     .title {
@@ -289,95 +222,8 @@
 </head>
 <body>
 
-<!-- Definisi Pattern & Gradient SVG Bersama -->
-<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
-  <defs>
-    <!-- Pattern Garis Diagonal Abu-abu -->
-    <pattern id="diag-stripes" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="10" stroke="#cbd5e1" stroke-width="2.5" />
-    </pattern>
-
-    <!-- Pattern Titik-Titik Abu-abu -->
-    <pattern id="dot-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.8" fill="#cbd5e1" />
-    </pattern>
-
-    <!-- Pattern Titik-Titik Putih di atas Merah -->
-    <pattern id="dot-grid-white" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.5" fill="#ffffff" opacity="0.45" />
-    </pattern>
-
-    <!-- Gradient Merah Terang (Crimson ke Merah Menyala) -->
-    <linearGradient id="redGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#b91c1c" />
-      <stop offset="55%" stop-color="#dc2626" />
-      <stop offset="100%" stop-color="#ef4444" />
-    </linearGradient>
-
-    <!-- Gradient Merah Gelap untuk Layer Bayangan -->
-    <linearGradient id="redGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7f1d1d" />
-      <stop offset="100%" stop-color="#991b1b" />
-    </linearGradient>
-
-    <!-- Gradient Merah Bawah Kanan -->
-    <linearGradient id="redGradBR" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#dc2626" />
-      <stop offset="100%" stop-color="#ef4444" />
-    </linearGradient>
-  </defs>
-</svg>
-
 <main class="auth">
-  <!-- Gelombang Merah Kiri Atas (Top-Left Waves) -->
-  <svg class="bg-art wave-top-left" viewBox="0 0 540 420" preserveAspectRatio="none" aria-hidden="true">
-    <!-- Layer Merah Gelap di Belakang -->
-    <path d="M0,0 L440,0 C390,75 350,120 300,140 C235,168 175,160 125,215 C75,270 50,335 0,390 Z" fill="url(#redGradDark)" />
-    <!-- Layer Merah Menyala di Depan -->
-    <path d="M0,0 L370,0 C325,60 285,95 245,112 C185,134 145,152 98,205 C50,258 28,305 0,350 Z" fill="url(#redGradMain)" />
-    <!-- Matriks Titik Putih -->
-    <rect x="70" y="32" width="84" height="42" fill="url(#dot-grid-white)" />
-  </svg>
-
-  <!-- Gelombang Merah & Abu-abu Kanan Bawah (Bottom-Right Waves) -->
-  <svg class="bg-art wave-bottom-right" viewBox="0 0 680 500" preserveAspectRatio="none" aria-hidden="true">
-    <!-- Layer Abu-abu Halus -->
-    <path d="M680,160 C560,180 490,270 395,305 C295,345 200,355 105,430 C55,460 20,490 0,500 L680,500 Z" fill="#f1f5f9" />
-    <!-- Layer Merah Gelap -->
-    <path d="M680,250 C580,268 510,355 395,380 C290,405 230,430 175,500 L680,500 Z" fill="url(#redGradDark)" />
-    <!-- Layer Merah Menyala -->
-    <path d="M680,310 C590,328 530,405 435,420 C350,435 300,460 248,500 L680,500 Z" fill="url(#redGradBR)" />
-    <!-- Lingkaran Bergaris Diagonal di dalam bidang merah -->
-    <circle cx="585" cy="425" r="32" fill="url(#diag-stripes)" opacity="0.32" />
-    <!-- Matriks Titik Putih -->
-    <rect x="430" y="445" width="84" height="28" fill="url(#dot-grid-white)" />
-  </svg>
-
-  <!-- Elemen Dekoratif Geometris (Sesuai Referensi Gambar) -->
-  <!-- Lingkaran Bergaris Diagonal Kanan Atas -->
-  <svg class="deco deco-tr-circle" viewBox="0 0 80 80" aria-hidden="true">
-    <circle cx="40" cy="40" r="38" fill="url(#diag-stripes)" />
-  </svg>
-
-  <!-- Matriks Titik Kanan Atas -->
-  <svg class="deco deco-tr-dots" viewBox="0 0 96 48" aria-hidden="true">
-    <rect width="96" height="48" fill="url(#dot-grid)" />
-  </svg>
-
-  <!-- Lingkaran Bergaris Diagonal Kiri Bawah -->
-  <svg class="deco deco-bl-circle" viewBox="0 0 90 90" aria-hidden="true">
-    <circle cx="45" cy="45" r="42" fill="url(#diag-stripes)" />
-  </svg>
-
-  <!-- Matriks Titik Kiri Bawah -->
-  <svg class="deco deco-bl-dots" viewBox="0 0 96 48" aria-hidden="true">
-    <rect width="96" height="48" fill="url(#dot-grid)" />
-  </svg>
-
-  <!-- Lingkaran Bergaris Diagonal Tengah Bawah -->
-  <svg class="deco deco-bc-circle" viewBox="0 0 70 70" aria-hidden="true">
-    <circle cx="35" cy="35" r="32" fill="url(#diag-stripes)" />
-  </svg>
+  @include('partials.animated-bg')
 
   <!-- Konten Kartu Autentikasi -->
   <div class="wrap">

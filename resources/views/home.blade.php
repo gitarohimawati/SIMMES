@@ -34,103 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* ANIMASI BACKGROUND PERBAIKAN & MONITORING MESIN */
-    .hc-bg-stage {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .hc-gear-cluster {
-      position: absolute;
-      left: -60px;
-      bottom: -55px;
-      width: clamp(300px, 34vw, 480px);
-      height: clamp(300px, 34vw, 480px);
-      opacity: 0.9;
-    }
-    .hc-repair-cluster-tr {
-      position: absolute;
-      right: -30px;
-      top: 68px;
-      width: clamp(220px, 24vw, 340px);
-      height: clamp(220px, 24vw, 340px);
-      opacity: 0.85;
-    }
-    .hc-pulse-wave {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 22px;
-      width: 100%;
-      height: 110px;
-      opacity: 0.45;
-    }
-
-    .gear-spin-cw {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: spinCw 28s linear infinite;
-    }
-    .gear-spin-ccw {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: spinCcw 18s linear infinite;
-    }
-    .gear-spin-fast {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: spinCw 12s linear infinite;
-    }
-    .wrench-work {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: wrenchTilt 4.2s ease-in-out infinite;
-    }
-    .screwdriver-work {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: screwdriverBob 4.2s ease-in-out infinite;
-    }
-    .float-slow {
-      animation: floatGentle 6s ease-in-out infinite;
-    }
-    .pulse-line-anim {
-      stroke-dasharray: 24 14;
-      animation: pulseDash 5s linear infinite;
-    }
-
-    @keyframes spinCw {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes spinCcw {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(-360deg); }
-    }
-    @keyframes wrenchTilt {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(8deg); }
-    }
-    @keyframes screwdriverBob {
-      0%, 100% { transform: translate(0px, 0px) rotate(4deg); }
-      50% { transform: translate(-3px, -3px) rotate(-5deg); }
-    }
-    @keyframes floatGentle {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-    @keyframes pulseDash {
-      from { stroke-dashoffset: 152; }
-      to { stroke-dashoffset: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .gear-spin-cw, .gear-spin-ccw, .gear-spin-fast, .wrench-work, .screwdriver-work, .float-slow, .pulse-line-anim {
-        animation: none !important;
-      }
-    }
-
     /* TOP NAVBAR MINIMAL & LEBIH LEBAR DI DESKTOP */
     .hc-nav {
       position: sticky;
@@ -199,16 +102,18 @@
       border-bottom-color: var(--hc-red);
     }
 
-    /* MAIN 2-COLUMN SPLIT LAYOUT (LEBIH LEBAR & PROPORSIONAL DI DESKTOP) */
+    /* MAIN 2-COLUMN SPLIT LAYOUT (AGAK TENGAH & PROPORSIONAL) */
     .hc-shell {
       max-width: 1380px;
       width: 100%;
+      flex: 1;
       margin: 0 auto;
-      padding: 48px 40px 64px;
+      padding: 28px 40px 72px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 64px;
       align-items: center;
+      align-content: center;
       position: relative;
       z-index: 2;
     }
@@ -410,68 +315,102 @@
     }
     .hc-login-foot a:hover { text-decoration: underline; }
 
+    .hc-desc-mobile,
+    .hc-mobile-guide {
+      display: none;
+    }
+
     /* RESPONSIF TABLET & MOBILE */
     @media (max-width: 1024px) {
-      .hc-bg-stage { position: absolute; }
-      .hc-gear-cluster {
-        width: 240px;
-        height: 240px;
-        left: -35px;
-        bottom: -25px;
-        opacity: 0.65;
-      }
-      .hc-repair-cluster-tr {
-        width: 180px;
-        height: 180px;
-        right: -28px;
-        top: 60px;
-        opacity: 0.42;
-      }
-      .hc-pulse-wave {
-        height: 80px;
-        bottom: 14px;
-        opacity: 0.42;
-      }
       .hc-nav-inner { padding: 14px 24px; }
       .hc-shell {
         grid-template-columns: 1fr;
         gap: 32px;
-        padding: 32px 24px 160px;
+        padding: 36px 24px 150px;
         align-items: start;
+        align-content: center;
       }
       .hc-login-card { margin-left: 0; max-width: 100%; }
+    }
+    @media (max-width: 768px) {
+      .hc-login-col { display: none; }
+      .hc-desc-desktop { display: none; }
+      .hc-desc-mobile { display: block; }
+      .hc-mobile-guide {
+        display: block;
+        margin-top: 18px;
+        padding: 14px 12px;
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.12);
+      }
+      .hc-mobile-guide-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #18181b;
+        text-align: center;
+        margin: 0 0 12px;
+      }
+      .hc-flow-grid {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr auto 1fr;
+        align-items: start;
+        gap: 4px;
+      }
+      .hc-flow-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+      }
+      .hc-flow-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+      }
+      .hc-flow-icon svg {
+        width: 24px;
+        height: 24px;
+      }
+      .hc-flow-title {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #18181b;
+        line-height: 1.2;
+      }
+      .hc-flow-note {
+        font-size: 10.5px;
+        color: #64748b;
+        line-height: 1.3;
+      }
+      .hc-flow-arrow {
+        padding-top: 15px;
+        color: #cbd5e1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hc-flow-arrow svg {
+        width: 16px;
+        height: 16px;
+      }
     }
     @media (max-width: 640px) {
       .hc-nav-inner { padding: 10px 14px; }
       .hc-brand { font-size: 16px; gap: 8px; }
       .hc-brand-logo { width: 28px; height: 28px; font-size: 13px; border-radius: 8px; }
-      .hc-menu { gap: 14px; }
-      .hc-menu a, .hc-menu button { font-size: 12.5px; }
-      .hc-shell { padding: 20px 14px 140px; gap: 20px; }
+      .hc-menu { gap: 16px; }
+      .hc-menu a, .hc-menu button { font-size: 13px; }
+      .hc-shell { padding: 32px 16px 140px; gap: 20px; align-content: center; }
       .hc-live-pill { margin-bottom: 12px; padding: 4px 10px; font-size: 11px; max-width: calc(100% - 92px); }
-      .hc-title { font-size: 23px; line-height: 1.2; letter-spacing: -0.4px; margin-bottom: 10px; }
+      .hc-title { font-size: 23px; line-height: 1.22; letter-spacing: -0.4px; margin-bottom: 10px; }
       .hc-desc { font-size: 13px; line-height: 1.55; margin-bottom: 16px; }
-      .hc-btn-cta { width: 100%; justify-content: center; padding: 10px 16px; font-size: 13px; font-weight: 700; }
-      .hc-cta-note { font-size: 11.5px; }
-      .hc-repair-cluster-tr {
-        width: 132px;
-        height: 132px;
-        right: -24px;
-        top: 56px;
-        opacity: 0.45;
-      }
-      .hc-gear-cluster {
-        width: 195px;
-        height: 195px;
-        left: -26px;
-        bottom: -18px;
-        opacity: 0.65;
-      }
-      .hc-pulse-wave {
-        height: 64px;
-        bottom: 12px;
-        opacity: 0.42;
-      }
+      .hc-btn-cta { width: 100%; justify-content: center; padding: 11px 16px; font-size: 13px; font-weight: 700; }
+      .hc-cta-note { font-size: 11.5px; width: 100%; text-align: center; }
       .hc-login-card { padding: 18px 16px; border-radius: 16px; }
       .hc-login-head h2 { font-size: 17px; }
       .hc-login-sub { font-size: 12px; margin-bottom: 14px; }
@@ -489,134 +428,7 @@
 </head>
 <body class="hc-body">
 
-  {{-- LATAR BELAKANG PUTIH DENGAN ANIMASI RODA GIGI & PERBAIKAN MESIN BERWARNA --}}
-  <div class="hc-bg-stage" aria-hidden="true">
-    {{-- Gelombang Pulsa Monitoring Mesin di Bagian Bawah --}}
-    <svg class="hc-pulse-wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
-      <path d="M0,78 L210,78 L245,42 L275,98 L305,22 L335,88 L365,78 L680,78 L715,50 L740,94 L768,30 L795,86 L822,78 L1120,78 L1150,48 L1178,92 L1205,26 L1235,88 L1265,78 L1440,78"
-            fill="none" stroke="#fda4af" stroke-width="2.5" opacity="0.55" />
-      <path class="pulse-line-anim"
-            d="M0,78 L210,78 L245,42 L275,98 L305,22 L335,88 L365,78 L680,78 L715,50 L740,94 L768,30 L795,86 L822,78 L1120,78 L1150,48 L1178,92 L1205,26 L1235,88 L1265,78 L1440,78"
-            fill="none" stroke="#c8102e" stroke-width="2.5" opacity="0.72" />
-    </svg>
-
-    {{-- Ilustrasi Animasi Roda Gigi Merah Berlubang Putih, Kunci Pas & Obeng (Kiri Bawah) --}}
-    <svg class="hc-gear-cluster" viewBox="0 0 420 420">
-      <defs>
-        <g id="simmes-cog-left">
-          <circle cx="0" cy="0" r="51" fill="#ffffff" fill-opacity="1" />
-          <path fill-rule="evenodd" d="M 73.31 -15.85 L 96.3 -15.25 Q 98.77 -15.64 99.3 -11.84 A 100.0 100.0 0 0 1 99.3 11.84 Q 98.77 15.64 96.3 15.25 L 73.31 15.85 C 66.91 18.81 60.61 34.01 63.04 40.63 L 78.88 57.31 Q 80.9 58.78 78.59 61.84 A 100.0 100.0 0 0 1 61.84 78.59 Q 58.78 80.9 57.31 78.88 L 40.63 63.04 C 34.01 60.61 18.81 66.91 15.85 73.31 L 15.25 96.3 Q 15.64 98.77 11.84 99.3 A 100.0 100.0 0 0 1 -11.84 99.3 Q -15.64 98.77 -15.25 96.3 L -15.85 73.31 C -18.81 66.91 -34.01 60.61 -40.63 63.04 L -57.31 78.88 Q -58.78 80.9 -61.84 78.59 A 100.0 100.0 0 0 1 -78.59 61.84 Q -80.9 58.78 -78.88 57.31 L -63.04 40.63 C -60.61 34.01 -66.91 18.81 -73.31 15.85 L -96.3 15.25 Q -98.77 15.64 -99.3 11.84 A 100.0 100.0 0 0 1 -99.3 -11.84 Q -98.77 -15.64 -96.3 -15.25 L -73.31 -15.85 C -66.91 -18.81 -60.61 -34.01 -63.04 -40.63 L -78.88 -57.31 Q -80.9 -58.78 -78.59 -61.84 A 100.0 100.0 0 0 1 -61.84 -78.59 Q -58.78 -80.9 -57.31 -78.88 L -40.63 -63.04 C -34.01 -60.61 -18.81 -66.91 -15.85 -73.31 L -15.25 -96.3 Q -15.64 -98.77 -11.84 -99.3 A 100.0 100.0 0 0 1 11.84 -99.3 Q 15.64 -98.77 15.25 -96.3 L 15.85 -73.31 C 18.81 -66.91 34.01 -60.61 40.63 -63.04 L 57.31 -78.88 Q 58.78 -80.9 61.84 -78.59 A 100.0 100.0 0 0 1 78.59 -61.84 Q 80.9 -58.78 78.88 -57.31 L 63.04 -40.63 C 60.61 -34.01 66.91 -18.81 73.31 -15.85 Z M 51.0 0 A 51.0 51.0 0 1 0 -51.0 0 A 51.0 51.0 0 1 0 51.0 0 Z" />
-        </g>
-      </defs>
-
-      {{-- Gear Besar Merah SIMMES --}}
-      <g transform="translate(215, 195)">
-        <g class="gear-spin-cw">
-          <use href="#simmes-cog-left" transform="scale(0.86)" fill="#c8102e" fill-opacity="0.38" />
-        </g>
-      </g>
-
-      {{-- Gear Sedang Merah Cerah (Kiri Atas) --}}
-      <g transform="translate(88, 170) rotate(22.5)">
-        <g class="gear-spin-ccw">
-          <use href="#simmes-cog-left" transform="scale(0.56)" fill="#e11d48" fill-opacity="0.44" />
-        </g>
-      </g>
-
-      {{-- Gear Merah Tua (Bawah Tengah) --}}
-      <g transform="translate(155, 315) rotate(12)">
-        <g class="gear-spin-ccw">
-          <use href="#simmes-cog-left" transform="scale(0.68)" fill="#c8102e" fill-opacity="0.46" />
-        </g>
-      </g>
-
-      {{-- Gear Merah Rose Kecil (Kanan Bawah) --}}
-      <g transform="translate(262, 342) rotate(22.5)">
-        <g class="gear-spin-fast">
-          <use href="#simmes-cog-left" transform="scale(0.42)" fill="#f43f5e" fill-opacity="0.45" />
-        </g>
-      </g>
-
-      {{-- Ilustrasi Kunci Pas & Obeng Menyilang (Kiri Bawah) --}}
-      <g transform="translate(275, 240) scale(1.08)">
-        {{-- Obeng Gagang Merah-Oranye & Batang Baja --}}
-        <g transform="rotate(-45 45 45)">
-          <g class="screwdriver-work">
-            <rect x="8" y="34" width="38" height="22" rx="9" fill="#c8102e" opacity="0.45" stroke="#9e0b22" stroke-width="2" />
-            <line x1="16" y1="39" x2="38" y2="39" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
-            <line x1="16" y1="51" x2="38" y2="51" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.6" />
-            <rect x="46" y="39" width="7" height="12" rx="2" fill="#f59e0b" opacity="0.55" />
-            <rect x="53" y="42.5" width="40" height="5" fill="#475569" opacity="0.5" />
-            <polygon points="93,42.5 103,40.5 103,49.5 93,47.5" fill="#1e293b" opacity="0.55" />
-          </g>
-        </g>
-
-        {{-- Kunci Pas Baja Biru-Slate Menyilang --}}
-        <g transform="rotate(45 45 45)">
-          <g class="wrench-work">
-            <path d="M22,38 L78,38 C83,31 94,30 101,36 L90,42 L90,48 L101,54 C94,60 83,59 78,52 L22,52 C17,59 6,60 -1,54 L10,48 L10,42 L-1,36 C6,30 17,31 22,38 Z"
-                  fill="#64748b" opacity="0.38" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
-            <line x1="28" y1="45" x2="72" y2="45" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
-          </g>
-        </g>
-      </g>
-    </svg>
-
-    {{-- Ilustrasi Animasi Roda Gigi Merah Berlubang Putih, Kunci Pas & Obeng (Kanan Atas) --}}
-    <svg class="hc-repair-cluster-tr float-slow" viewBox="0 0 320 320">
-      <defs>
-        <g id="simmes-cog-right">
-          <circle cx="0" cy="0" r="51" fill="#ffffff" fill-opacity="1" />
-          <path fill-rule="evenodd" d="M 73.31 -15.85 L 96.3 -15.25 Q 98.77 -15.64 99.3 -11.84 A 100.0 100.0 0 0 1 99.3 11.84 Q 98.77 15.64 96.3 15.25 L 73.31 15.85 C 66.91 18.81 60.61 34.01 63.04 40.63 L 78.88 57.31 Q 80.9 58.78 78.59 61.84 A 100.0 100.0 0 0 1 61.84 78.59 Q 58.78 80.9 57.31 78.88 L 40.63 63.04 C 34.01 60.61 18.81 66.91 15.85 73.31 L 15.25 96.3 Q 15.64 98.77 11.84 99.3 A 100.0 100.0 0 0 1 -11.84 99.3 Q -15.64 98.77 -15.25 96.3 L -15.85 73.31 C -18.81 66.91 -34.01 60.61 -40.63 63.04 L -57.31 78.88 Q -58.78 80.9 -61.84 78.59 A 100.0 100.0 0 0 1 -78.59 61.84 Q -80.9 58.78 -78.88 57.31 L -63.04 40.63 C -60.61 34.01 -66.91 18.81 -73.31 15.85 L -96.3 15.25 Q -98.77 15.64 -99.3 11.84 A 100.0 100.0 0 0 1 -99.3 -11.84 Q -98.77 -15.64 -96.3 -15.25 L -73.31 -15.85 C -66.91 -18.81 -60.61 -34.01 -63.04 -40.63 L -78.88 -57.31 Q -80.9 -58.78 -78.59 -61.84 A 100.0 100.0 0 0 1 -61.84 -78.59 Q -58.78 -80.9 -57.31 -78.88 L -40.63 -63.04 C -34.01 -60.61 -18.81 -66.91 -15.85 -73.31 L -15.25 -96.3 Q -15.64 -98.77 -11.84 -99.3 A 100.0 100.0 0 0 1 11.84 -99.3 Q 15.64 -98.77 15.25 -96.3 L 15.85 -73.31 C 18.81 -66.91 34.01 -60.61 40.63 -63.04 L 57.31 -78.88 Q 58.78 -80.9 61.84 -78.59 A 100.0 100.0 0 0 1 78.59 -61.84 Q 80.9 -58.78 78.88 -57.31 L 63.04 -40.63 C 60.61 -34.01 66.91 -18.81 73.31 -15.85 Z M 51.0 0 A 51.0 51.0 0 1 0 -51.0 0 A 51.0 51.0 0 1 0 51.0 0 Z" />
-        </g>
-      </defs>
-
-      {{-- Gear Besar Merah SIMMES (Kanan Atas) --}}
-      <g transform="translate(212, 112)">
-        <g class="gear-spin-ccw">
-          <use href="#simmes-cog-right" transform="scale(0.72)" fill="#c8102e" fill-opacity="0.38" />
-        </g>
-      </g>
-
-      {{-- Gear Sedang Merah Cerah (Kiri Tengah) --}}
-      <g transform="translate(106, 134) rotate(22.5)">
-        <g class="gear-spin-cw">
-          <use href="#simmes-cog-right" transform="scale(0.44)" fill="#e11d48" fill-opacity="0.44" />
-        </g>
-      </g>
-
-      {{-- Gear Merah Tua (Bawah Kiri) --}}
-      <g transform="translate(178, 224) rotate(10)">
-        <g class="gear-spin-cw">
-          <use href="#simmes-cog-right" transform="scale(0.56)" fill="#c8102e" fill-opacity="0.46" />
-        </g>
-      </g>
-
-      {{-- Gear Merah Rose Kecil (Kanan Bawah) --}}
-      <g transform="translate(268, 240) rotate(22.5)">
-        <g class="gear-spin-fast">
-          <use href="#simmes-cog-right" transform="scale(0.36)" fill="#f43f5e" fill-opacity="0.45" />
-        </g>
-      </g>
-
-      {{-- Emblem Kunci & Obeng Berwarna di Sisi Kanan --}}
-      <g transform="translate(82, 200)">
-        <g transform="rotate(-40 32 32)">
-          <g class="screwdriver-work">
-            <rect x="4" y="24" width="26" height="15" rx="6" fill="#c8102e" opacity="0.45" stroke="#9e0b22" stroke-width="1.5" />
-            <rect x="30" y="29" width="32" height="4.5" fill="#475569" opacity="0.48" />
-            <polygon points="62,29 70,27.5 70,35 62,33.5" fill="#1e293b" opacity="0.55" />
-          </g>
-        </g>
-        <g transform="rotate(42 32 32)">
-          <g class="wrench-work">
-            <path d="M12,26 L52,26 C56,21 64,20 69,25 L61,29 L61,34 L69,38 C64,43 56,42 52,37 L12,37 C8,42 0,43 -5,38 L3,34 L3,29 L-5,25 C0,20 8,21 12,26 Z"
-                  fill="#64748b" opacity="0.38" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
-          </g>
-        </g>
-      </g>
-    </svg>
-  </div>
+  @include('partials.animated-bg')
 
   @php
     $isTechnicianUser = auth()->check() && auth()->user()->isTeknisi();
@@ -636,9 +448,11 @@
 
       <nav class="hc-menu" aria-label="Navigasi Beranda">
         <a href="{{ route('home') }}" class="active">Beranda</a>
-        @unless ($isTechnicianUser)
-          <button type="button" onclick="openPublicReportModal()">Lapor Kerusakan</button>
-        @endunless
+        @auth
+          <a href="{{ route('dashboard') }}">Dashboard</a>
+        @else
+          <a href="{{ route('login') }}" title="Masuk dengan Email, NIK, atau Google">Login</a>
+        @endauth
       </nav>
     </div>
   </header>
@@ -656,8 +470,12 @@
         Pantau mesin pabrik, <span class="accent">lapor lebih cepat.</span>
       </h1>
 
-      <p class="hc-desc">
+      <p class="hc-desc hc-desc-desktop">
         Portal login dikhususkan bagi <b>Teknisi</b> dan <b>Manajemen</b>. Karyawan atau operator non-teknisi yang melihat kerusakan mesin secara langsung dapat segera melapor melalui tombol di bawah tanpa perlu login.
+      </p>
+
+      <p class="hc-desc hc-desc-mobile">
+        Melihat mesin bermasalah atau rusak? Laporkan langsung tanpa perlu login agar teknisi segera menanganinya.
       </p>
 
       {{-- BUTTON LAPOR LANGSUNG (HANYA UNTUK KARYAWAN BIASA / SELAIN TEKNISI) --}}
@@ -675,13 +493,63 @@
             <span>🚨 Lapor Kerusakan Langsung</span>
             <span>&rarr;</span>
           </button>
-          <span class="hc-cta-note">Khusus karyawan selain teknisi · Tanpa login</span>
+          <span class="hc-cta-note">Gratis akses · Tanpa perlu login</span>
+        </div>
+
+        {{-- ALUR GAMBAR RINGKAS KHUSUS MOBILE --}}
+        <div class="hc-mobile-guide" aria-label="Alur pelaporan cepat">
+          <p class="hc-mobile-guide-title">Alur Lapor Cepat</p>
+          <div class="hc-flow-grid">
+            <div class="hc-flow-item">
+              <div class="hc-flow-icon" style="background:#fff1f2;color:#c8102e;border:1px solid #fecdd3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11V6a2 2 0 0 1 4 0v5"/>
+                  <path d="M13 10.5a2 2 0 0 1 4 0V14a6 6 0 0 1-6 6h-1.5a5 5 0 0 1-4.3-2.4L3.5 14a1.8 1.8 0 0 1 2.7-2.3L9 14"/>
+                </svg>
+              </div>
+              <div class="hc-flow-title">1. Klik Lapor</div>
+              <div class="hc-flow-note">Tanpa login</div>
+            </div>
+
+            <div class="hc-flow-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+              </svg>
+            </div>
+
+            <div class="hc-flow-item">
+              <div class="hc-flow-icon" style="background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="3" width="14" height="18" rx="2.5"/>
+                  <path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/>
+                </svg>
+              </div>
+              <div class="hc-flow-title">2. Isi Data</div>
+              <div class="hc-flow-note">Mesin &amp; keluhan</div>
+            </div>
+
+            <div class="hc-flow-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+              </svg>
+            </div>
+
+            <div class="hc-flow-item">
+              <div class="hc-flow-icon" style="background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>
+                </svg>
+              </div>
+              <div class="hc-flow-title">3. Ditangani</div>
+              <div class="hc-flow-note">Masuk ke teknisi</div>
+            </div>
+          </div>
         </div>
       @endif
     </section>
 
-    {{-- KOLOM KANAN: LOGIN PAGE UNTUK TEKNISI & MANAJEMEN --}}
-    <section>
+    {{-- KOLOM KANAN: LOGIN PAGE UNTUK TEKNISI & MANAJEMEN (TAMPIL DI DESKTOP, DI MOBILE PINDAH KE LINK NAVBAR) --}}
+    <section class="hc-login-col">
       <div class="hc-login-card">
         @auth
           <div class="hc-login-head">
