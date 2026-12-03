@@ -20,7 +20,7 @@ class DashboardController extends Controller
             'terlambat'  => (clone $open)->whereNotNull('due_at')->where('due_at', '<', now())->count(),
         ];
 
-        $tickets = Ticket::with(['machine', 'technician', 'media', 'logs'])->latest()->take(6)->get();
+        $tickets = Ticket::with(['machine', 'technician', 'reporter', 'media', 'logs'])->latest()->take(6)->get();
 
         // Data tren tiket bulanan untuk enam bulan terakhir.
         $trend = collect(range(5, 0))->map(function ($i) {

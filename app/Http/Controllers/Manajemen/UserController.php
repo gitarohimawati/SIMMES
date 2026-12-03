@@ -28,7 +28,7 @@ class UserController extends Controller
         $data = $request->validate([
             'name'          => ['required', 'string', 'max:255'],
             'role'          => ['required', Rule::in(['teknisi', 'manajemen'])],
-            'nik'           => ['required', 'string', 'max:30', 'unique:users,nik'],
+            'nik'           => ['required', 'regex:/^[0-9]+$/', 'max:30', 'unique:users,nik'],
             'password'      => ['required', 'string', 'min:4'],
             'email'         => ['required', 'email', 'max:255', 'unique:users,email'],
             'department'    => ['required', 'string', 'max:100'],
@@ -36,6 +36,8 @@ class UserController extends Controller
             'job_title'     => ['nullable', 'string', 'max:100'],
             'work_location' => ['nullable', 'string', 'max:100'],
             'whatsapp'      => ['nullable', 'string', 'max:20'],
+        ], [
+            'nik.regex' => 'NIK hanya boleh berupa angka tanpa awalan huruf.',
         ]);
 
         $data['password']    = Hash::make($data['password']);
@@ -55,10 +57,15 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
+        $nikRules = ['required', 'max:30', Rule::unique('users', 'nik')->ignore($user->id)];
+        if ($request->input('nik') !== $user->nik) {
+            $nikRules[] = 'regex:/^[0-9]+$/';
+        }
+
         $data = $request->validate([
             'name'          => ['required', 'string', 'max:255'],
             'role'          => ['required', Rule::in(['teknisi', 'manajemen'])],
-            'nik'           => ['required', 'string', 'max:30', Rule::unique('users', 'nik')->ignore($user->id)],
+            'nik'           => $nikRules,
             'password'      => ['nullable', 'string', 'min:4'],
             'email'         => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'department'    => ['required', 'string', 'max:100'],
@@ -66,6 +73,8 @@ class UserController extends Controller
             'job_title'     => ['nullable', 'string', 'max:100'],
             'work_location' => ['nullable', 'string', 'max:100'],
             'whatsapp'      => ['nullable', 'string', 'max:20'],
+        ], [
+            'nik.regex' => 'NIK hanya boleh berupa angka tanpa awalan huruf.',
         ]);
 
         if (!empty($data['password'])) {

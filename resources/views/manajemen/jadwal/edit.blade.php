@@ -48,7 +48,7 @@
 
       <div>
         <label class="f">Jenis / Tugas Perawatan <span style="color:var(--r600)">*</span></label>
-        <input class="input" name="task" value="{{ old('task', $jadwal->task) }}" placeholder="Contoh: Pelumasan bearing & cek suhu" required>
+        <input class="input" name="task" value="{{ old('task', $jadwal->task) }}" required>
         @error('task') <div class="err">{{ $message }}</div> @enderror
       </div>
 
@@ -63,7 +63,7 @@
 
       <div>
         <label class="f">Interval Siklus (bulan)</label>
-        <input class="input" type="number" min="1" max="60" name="interval_months" value="{{ old('interval_months', $jadwal->interval_months) }}" placeholder="Contoh: 3">
+        <input class="input" type="number" min="1" max="60" name="interval_months" value="{{ old('interval_months', $jadwal->interval_months) }}">
         <span class="tiny muted">Kosongkan jika bukan jadwal berulang.</span>
         @error('interval_months') <div class="err">{{ $message }}</div> @enderror
       </div>
@@ -107,20 +107,20 @@
 
       <div>
         <label class="f">Progress Pengerjaan (%)</label>
-        <input class="input" type="number" min="0" max="100" name="progress" value="{{ old('progress', $jadwal->progress) }}" placeholder="0 - 100">
+        <input class="input" type="number" min="0" max="100" name="progress" value="{{ old('progress', $jadwal->progress) }}">
         <span class="tiny muted">0: Belum mulai, 50: Pengerjaan, 100: Tuntas.</span>
         @error('progress') <div class="err">{{ $message }}</div> @enderror
       </div>
 
       <div style="grid-column:1 / -1">
         <label class="f">Suku Cadang / Sparepart yang Digunakan</label>
-        <input class="input" name="spareparts" value="{{ old('spareparts', $jadwal->spareparts) }}" placeholder="Contoh: Oli hidrolik ISO VG 46 (5 Liter), Seal Kit">
+        <input class="input" name="spareparts" value="{{ old('spareparts', $jadwal->spareparts) }}">
         @error('spareparts') <div class="err">{{ $message }}</div> @enderror
       </div>
 
       <div style="grid-column:1 / -1">
         <label class="f">Catatan Hasil Pemeriksaan & Tindakan</label>
-        <textarea class="input" name="notes" rows="3" placeholder="Catatan teknisi mengenai perawatan atau pengecekan mesin">{{ old('notes', $jadwal->notes) }}</textarea>
+        <textarea class="input" name="notes" rows="3">{{ old('notes', $jadwal->notes) }}</textarea>
         @error('notes') <div class="err">{{ $message }}</div> @enderror
       </div>
 

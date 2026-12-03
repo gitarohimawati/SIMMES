@@ -43,6 +43,15 @@
             -
           </div>
         </div>
+        <div id="modalReporterRow" style="display:none;grid-column:1/-1;border-top:1px dashed #e2e8f0;padding-top:8px">
+          <span class="tiny muted" style="display:block">Pelapor &amp; Keterangan</span>
+          <div id="modalReporterVal" style="font-size:13px;font-weight:700;color:var(--ink);margin-top:2px"></div>
+          <div id="modalReporterNotesVal" class="tiny" style="color:var(--ink2);margin-top:3px"></div>
+        </div>
+        <div id="modalSlaRow" style="display:none;grid-column:1/-1;border-top:1px dashed #e2e8f0;padding-top:8px">
+          <span class="tiny muted" style="display:block">SLA Waktu Perbaikan</span>
+          <div id="modalSlaVal" style="font-size:13px;font-weight:700;color:var(--ink);margin-top:2px"></div>
+        </div>
       </div>
 
       {{-- Bagian Tugas / Keluhan Kerusakan --}}
@@ -268,6 +277,36 @@ window.openTicketDetail = function(t) {
         techBox.innerHTML = `<span>👤 <b>${t.technician_name}</b></span>`;
       } else {
         techBox.innerHTML = `<span class="chip" style="background:#ffedd5;color:#c2410c;font-size:11.5px;font-weight:800"><span class="chip-dot" style="background:#ea580c"></span> ⚡ Belum Diambil (Siapa Cepat Dia Dapat)</span>`;
+      }
+    }
+
+    // Pelapor, Keterangan & SLA (jika tersedia)
+    const repRow = document.getElementById('modalReporterRow');
+    const repVal = document.getElementById('modalReporterVal');
+    const repNotesVal = document.getElementById('modalReporterNotesVal');
+    if (repRow && repVal) {
+      if (t.reporter_display) {
+        repRow.style.display = 'block';
+        const dept = t.reporter_department ? ` · ${t.reporter_department}` : '';
+        const contact = t.reporter_contact ? ` · ${t.reporter_contact}` : '';
+        const pubBadge = t.is_public ? ` <span class="chip" style="background:#eff6ff;color:#1d4ed8;font-size:10.5px;padding:1px 7px;margin-left:4px">Laporan Langsung (Homepage)</span>` : '';
+        repVal.innerHTML = `<span>${t.reporter_display}${dept}${contact}</span>${pubBadge}`;
+        if (repNotesVal) {
+          repNotesVal.textContent = t.reporter_notes ? `Keterangan: ${t.reporter_notes}` : '';
+          repNotesVal.style.display = t.reporter_notes ? 'block' : 'none';
+        }
+      } else {
+        repRow.style.display = 'none';
+      }
+    }
+    const slaRow = document.getElementById('modalSlaRow');
+    const slaVal = document.getElementById('modalSlaVal');
+    if (slaRow && slaVal) {
+      if (t.sla_display) {
+        slaRow.style.display = 'block';
+        slaVal.textContent = t.sla_display;
+      } else {
+        slaRow.style.display = 'none';
       }
     }
 

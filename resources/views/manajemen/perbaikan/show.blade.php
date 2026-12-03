@@ -59,11 +59,26 @@
     <div class="kv" style="grid-template-columns:1fr 1fr">
       <div><span>Keluhan</span><b>{{ $ticket->complaint }}</b></div>
       <div><span>Urgensi</span>@include('partials.chip', ['v' => $ticket->urgency])</div>
-      <div><span>Pelapor</span><b>{{ $ticket->reporter?->name ?? '-' }}</b></div>
+      <div>
+        <span>Pelapor</span>
+        <b>{{ $ticket->reporter_display }}</b>
+        @if ($ticket->is_public_report)
+          <span class="chip" style="background:#eff6ff;color:#1d4ed8;font-size:10.5px;padding:2px 7px;margin-top:4px;display:inline-flex">Laporan Langsung (Homepage)</span>
+        @endif
+        @if ($ticket->reporter_department)
+          <div class="tiny muted" style="margin-top:2px">Bagian: {{ $ticket->reporter_department }}</div>
+        @endif
+        @if ($ticket->reporter_contact)
+          <div class="tiny muted">Kontak: {{ $ticket->reporter_contact }}</div>
+        @endif
+      </div>
+      @if ($ticket->reporter_notes)
+        <div><span>Keterangan Pelapor</span><b>{{ $ticket->reporter_notes }}</b></div>
+      @endif
       <div><span>Tanggal Masuk</span><b>{{ $ticket->created_at->translatedFormat('d M Y, H:i') }}</b></div>
       <div><span>Mulai Perbaikan</span><b>{{ $ticket->started_at?->translatedFormat('d M Y, H:i') ?? 'Belum dimulai' }}</b></div>
       <div><span>Selesai Perbaikan</span><b style="{{ $ticket->finished_at ? 'color:#047857' : '' }}">{{ $ticket->finished_at?->translatedFormat('d M Y, H:i') ?? 'Belum selesai' }}</b></div>
-      <div><span>Batas waktu</span><b>{{ $ticket->due_at?->translatedFormat('d M Y H:i') ?? '-' }}</b></div>
+      <div><span>SLA Waktu Perbaikan</span><b>{{ $ticket->sla_display }}</b></div>
       <div><span>Tindakan</span><b>{{ $ticket->action ?? '-' }}</b></div>
       <div style="grid-column:1 / -1"><span>Sparepart</span><b>{{ $ticket->spareparts ?? '-' }}</b></div>
     </div>

@@ -34,12 +34,14 @@
     <option value="selesai" @selected(old('status', $ticket->status) === 'selesai')>Selesai (Perbaikan Tuntas)</option>
   </select>
 
+  @include('partials.sla-input', ['slaUid' => 'techedit', 'currentDueAt' => $ticket->due_at, 'defaultUnpredictable' => $ticket->due_at === null])
+
   <label class="f" style="margin-top:14px">Tindakan Perbaikan (Opsional)</label>
-  <input class="input" name="action" value="{{ old('action', $ticket->action) }}" placeholder="Contoh: Ganti bearing, pembersihan filter, pelumasan ulang">
+  <input class="input" name="action" value="{{ old('action', $ticket->action) }}">
   <span class="tiny" style="color:var(--ink3)">Tindakan ini akan tampil di laporan cetak Manager / HRD.</span>
 
   <label class="f" style="margin-top:14px">Suku Cadang / Sparepart (Opsional)</label>
-  <input class="input" name="spareparts" value="{{ old('spareparts', $ticket->spareparts) }}" placeholder="Contoh: Bearing SKF 6205 (1 pcs), Seal O-Ring (2 pcs)">
+  <input class="input" name="spareparts" value="{{ old('spareparts', $ticket->spareparts) }}">
 
   @if ($ticket->media->count())
     <label class="f" style="margin-top:16px">Lampiran Saat Ini ({{ $ticket->media->count() }})</label>

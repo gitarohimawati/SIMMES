@@ -15,9 +15,9 @@ class TaskController extends Controller
         $availableCount = Ticket::whereNull('technician_id')->where('status', '!=', 'selesai')->count();
 
         if ($filter === 'tersedia') {
-            $q = Ticket::with('machine')->whereNull('technician_id')->where('status', '!=', 'selesai')->latest();
+            $q = Ticket::with(['machine', 'reporter'])->whereNull('technician_id')->where('status', '!=', 'selesai')->latest();
         } else {
-            $q = Ticket::with('machine')->where('technician_id', auth()->id());
+            $q = Ticket::with(['machine', 'reporter'])->where('technician_id', auth()->id());
 
             match ($filter) {
                 'belum'   => $q->whereIn('status', ['ditugaskan', 'dilaporkan']),

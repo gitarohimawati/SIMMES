@@ -32,7 +32,7 @@
 <form class="tcard" method="GET" action="{{ route('teknisi.laporan.index') }}" style="padding:12px;margin-bottom:14px">
   <input type="hidden" name="f" value="{{ $filter }}">
   <div class="row" style="gap:8px">
-    <input class="input" type="search" name="q" value="{{ $search }}" placeholder="Cari kode tiket, mesin, atau keluhan…" style="padding:9px 14px;border-radius:12px">
+    <input class="input" type="search" name="q" value="{{ $search }}" style="padding:9px 14px;border-radius:12px">
     <button class="btn" style="padding:9px 14px;border-radius:12px" type="submit">Cari</button>
   </div>
 </form>
@@ -61,19 +61,25 @@
         $tLogs[] = ['label' => $l->label, 'note' => $l->note, 'time' => $l->created_at->translatedFormat('d M Y, H:i')];
     }
     $tPayload = [
-        'code'           => $t->code,
-        'machine'        => ['name' => $t->machine->name, 'code' => $t->machine->code, 'location' => $t->machine->location],
-        'status'         => $t->status,
-        'display_status' => $t->display_status,
-        'urgency'        => $t->urgency,
-        'date_formatted' => $t->created_at->translatedFormat('d M Y, H:i'),
-        'complaint'      => $t->complaint,
-        'action'         => $t->action,
-        'spareparts'     => $t->spareparts,
-        'technician'     => $t->technician ? ['name' => $t->technician->name, 'whatsapp' => $t->technician->whatsapp] : null,
-        'photos'         => $tPhotos,
-        'logs'           => $tLogs,
-        'show_url'       => route('teknisi.laporan.show', $t),
+        'code'                => $t->code,
+        'machine'             => ['name' => $t->machine->name, 'code' => $t->machine->code, 'location' => $t->machine->location],
+        'status'              => $t->status,
+        'display_status'      => $t->display_status,
+        'urgency'             => $t->urgency,
+        'date_formatted'      => $t->created_at->translatedFormat('d M Y, H:i'),
+        'complaint'           => $t->complaint,
+        'action'              => $t->action,
+        'spareparts'          => $t->spareparts,
+        'reporter_display'    => $t->reporter_display,
+        'reporter_department' => $t->reporter_department,
+        'reporter_contact'    => $t->reporter_contact,
+        'reporter_notes'      => $t->reporter_notes,
+        'is_public'           => $t->is_public_report,
+        'sla_display'         => $t->sla_display,
+        'technician'          => $t->technician ? ['name' => $t->technician->name, 'whatsapp' => $t->technician->whatsapp] : null,
+        'photos'              => $tPhotos,
+        'logs'                => $tLogs,
+        'show_url'            => route('teknisi.laporan.show', $t),
     ];
   @endphp
   <div class="tcard task {{ $t->urgency }}" style="margin-bottom:12px">
@@ -86,6 +92,20 @@
       <b>{{ $t->machine->name }}</b> <span class="tiny">({{ $t->machine->location }})</span><br>
       <span class="muted small">{{ \Illuminate\Support\Str::limit($t->complaint, 85) }}</span>
     </p>
+
+    <div class="tiny" style="background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:6px 9px;margin-bottom:8px">
+      <span class="muted">Pelapor:</span> <b>{{ $t->reporter_display }}</b>
+      @if ($t->reporter_department)
+        <span class="muted">({{ $t->reporter_department }})</span>
+      @endif
+      @if ($t->is_public_report)
+        <span class="chip" style="background:#eff6ff;color:#1d4ed8;font-size:10px;padding:1px 6px;margin-left:3px">Laporan Publik</span>
+      @endif
+      @if ($t->reporter_notes)
+        <div style="color:var(--r800);margin-top:2px"><b>Ket:</b> {{ $t->reporter_notes }}</div>
+      @endif
+      <div class="muted" style="margin-top:2px">SLA: <b>{{ $t->sla_display }}</b></div>
+    </div>
 
     <div class="row between" style="margin-bottom:10px">
       <div class="row" style="gap:6px">

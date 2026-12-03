@@ -11,7 +11,7 @@
   @include('partials.machine-picker')
 
   <label class="f" style="margin-top:14px">Keluhan / Masalah Mesin</label>
-  <textarea class="textarea" name="complaint" rows="4" placeholder="Jelaskan secara rinci gejala atau kerusakan yang terjadi…" required>{{ old('complaint') }}</textarea>
+  <textarea class="textarea" name="complaint" rows="4" required>{{ old('complaint') }}</textarea>
   @error('complaint') <div class="err">{{ $message }}</div> @enderror
 
   <label class="f">Tingkat Urgensi</label>
@@ -24,6 +24,8 @@
     @endforeach
   </div>
   @error('urgency') <div class="err">{{ $message }}</div> @enderror
+
+  @include('partials.sla-input', ['slaUid' => 'techcreate'])
 
   <label class="f" style="margin-top:14px">Foto / Video Dokumentasi (Opsional)</label>
   <label class="dash" for="file-input" style="min-height:90px;cursor:pointer">

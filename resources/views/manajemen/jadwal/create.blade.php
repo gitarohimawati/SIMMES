@@ -19,7 +19,7 @@
     <div class="grid g2" style="margin-top:16px">
       <div>
         <label class="f" style="margin-top:0">Jenis / Tugas Perawatan</label>
-        <input class="input" name="task" value="{{ old('task') }}" placeholder="Contoh: Pelumasan bearing & cek suhu" required>
+        <input class="input" name="task" value="{{ old('task') }}" required>
         @error('task') <div class="err">{{ $message }}</div> @enderror
       </div>
       <div>
@@ -32,7 +32,7 @@
       </div>
       <div>
         <label class="f">Interval Siklus (bulan)</label>
-        <input class="input" type="number" min="1" max="60" name="interval_months" value="{{ old('interval_months', 3) }}" placeholder="Contoh: 3">
+        <input class="input" type="number" min="1" max="60" name="interval_months" value="{{ old('interval_months', 3) }}">
         <span class="tiny muted">Pengulangan otomatis setelah jadwal diselesaikan.</span>
         @error('interval_months') <div class="err">{{ $message }}</div> @enderror
       </div>

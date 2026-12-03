@@ -25,7 +25,13 @@
       </div>
       <div>
         <span class="tiny muted" style="display:block">Pelapor</span>
-        <b>{{ $ticket->reporter?->name ?? 'Sistem / Anonim' }}</b>
+        <b>{{ $ticket->reporter_display }}</b>
+        @if ($ticket->reporter_department)
+          <span class="tiny muted" style="display:block">{{ $ticket->reporter_department }}</span>
+        @endif
+        @if ($ticket->reporter_notes)
+          <span class="tiny muted" style="display:block">Ket: {{ $ticket->reporter_notes }}</span>
+        @endif
       </div>
       <div>
         <span class="tiny muted" style="display:block">Tanggal Masuk</span>
@@ -52,7 +58,7 @@
 
       <div style="grid-column:1 / -1">
         <label class="f">Keluhan / Masalah Mesin <span style="color:var(--r600)">*</span></label>
-        <textarea class="textarea" name="complaint" rows="3" placeholder="Deskripsikan masalah kerusakan mesin..." required>{{ old('complaint', $ticket->complaint) }}</textarea>
+        <textarea class="textarea" name="complaint" rows="3" required>{{ old('complaint', $ticket->complaint) }}</textarea>
         @error('complaint') <div class="err">{{ $message }}</div> @enderror
       </div>
 
@@ -91,11 +97,8 @@
         @error('technician_id') <div class="err">{{ $message }}</div> @enderror
       </div>
 
-      <div>
-        <label class="f">Batas Waktu Pengerjaan (Due Date)</label>
-        <input class="input" type="datetime-local" name="due_at" value="{{ old('due_at', $ticket->due_at?->format('Y-m-d\TH:i')) }}">
-        <span class="tiny muted">Estimasi batas maksimal perbaikan tuntas.</span>
-        @error('due_at') <div class="err">{{ $message }}</div> @enderror
+      <div style="grid-column:1 / -1">
+        @include('partials.sla-input', ['slaUid' => 'mgredit', 'currentDueAt' => $ticket->due_at, 'defaultUnpredictable' => $ticket->due_at === null])
       </div>
 
       <div>
@@ -114,20 +117,20 @@
 
       <div>
         <label class="f">Progress Perbaikan (%)</label>
-        <input class="input" type="number" min="0" max="100" name="progress" value="{{ old('progress', $ticket->progress) }}" placeholder="0 - 100">
+        <input class="input" type="number" min="0" max="100" name="progress" value="{{ old('progress', $ticket->progress) }}">
         <span class="tiny muted">0: Belum mulai, 25: Foto sebelum, 50: Pengerjaan, 75: Foto sesudah, 100: Selesai.</span>
         @error('progress') <div class="err">{{ $message }}</div> @enderror
       </div>
 
       <div>
         <label class="f">Tindakan / Solusi yang Dilakukan</label>
-        <input class="input" name="action" value="{{ old('action', $ticket->action) }}" placeholder="Contoh: Penggantian bearing roda dan pelumasan oli">
+        <input class="input" name="action" value="{{ old('action', $ticket->action) }}">
         @error('action') <div class="err">{{ $message }}</div> @enderror
       </div>
 
       <div style="grid-column:1 / -1">
         <label class="f">Suku Cadang / Sparepart yang Diganti</label>
-        <input class="input" name="spareparts" value="{{ old('spareparts', $ticket->spareparts) }}" placeholder="Contoh: Bearing 6204-2RS (2 pcs), Fan Belt A-34">
+        <input class="input" name="spareparts" value="{{ old('spareparts', $ticket->spareparts) }}">
         @error('spareparts') <div class="err">{{ $message }}</div> @enderror
       </div>
     </div>

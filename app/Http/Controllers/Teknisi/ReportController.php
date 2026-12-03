@@ -20,10 +20,11 @@ class ReportController extends Controller
         $filter = $request->get('f', 'semua');
         $search = trim($request->get('q', ''));
 
-        $query = Ticket::with(['machine', 'media', 'logs'])
+        $query = Ticket::with(['machine', 'media', 'logs', 'reporter', 'technician'])
             ->where(function ($q) use ($userId) {
                 $q->where('reporter_id', $userId)
-                  ->orWhere('technician_id', $userId);
+                  ->orWhere('technician_id', $userId)
+                  ->orWhere('source', 'homepage');
             })
             ->latest();
 
@@ -52,7 +53,8 @@ class ReportController extends Controller
 
         $statsQuery = Ticket::where(function ($q) use ($userId) {
             $q->where('reporter_id', $userId)
-              ->orWhere('technician_id', $userId);
+              ->orWhere('technician_id', $userId)
+              ->orWhere('source', 'homepage');
         });
 
         $stats = [
@@ -133,13 +135,15 @@ class ReportController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'machine_name' => 'required|string|max:120',
-            'machine_code' => 'nullable|string|max:50',
-            'location'     => 'nullable|string|max:120',
-            'complaint'    => 'required|string|max:1000',
-            'urgency'      => 'required|in:rendah,sedang,tinggi',
-            'status'       => 'nullable|in:dilaporkan,ditugaskan,diproses,selesai',
-            'files.*'      => 'nullable|file|mimes:jpg,jpeg,png,webp,mp4,mov|max:30720',
+            'machine_name'      => 'required|string|max:120',
+            'machine_code'      => 'nullable|string|max:50',
+            'location'          => 'nullable|string|max:120',
+            'complaint'         => 'required|string|max:1000',
+            'urgency'           => 'required|in:rendah,sedang,tinggi',
+            'status'            => 'nullable|in:dilaporkan,ditugaskan,diproses,selesai',
+            'sla_unpredictable' => 'nullable|boolean',
+            'due_at'            => 'nullable|date',
+            'files.*'           => 'nullable|file|mimes:jpg,jpeg,png,webp,mp4,mov|max:30720',
         ], [
             'machine_name.required' => 'Nama mesin wajib diisi.',
             'complaint.required'    => 'Deskripsi keluhan / kerusakan wajib diisi.',
@@ -155,23 +159,23 @@ class ReportController extends Controller
         $user = $request->user();
         $status = $data['status'] ?? 'ditugaskan';
 
-        $dueDays = match ($data['urgency']) {
-            'tinggi' => 1,
-            'sedang' => 3,
-            default  => 7,
-        };
+        $dueAt = null;
+        if (!$request->boolean('sla_unpredictable') && !empty($data['due_at'])) {
+            $dueAt = \Illuminate\Support\Carbon::parse($data['due_at']);
+        }
 
         $isClaimedImmediately = in_array($status, ['diproses', 'selesai']);
         $ticket = Ticket::create([
             'code'          => Ticket::nextCode(),
             'machine_id'    => $machine->id,
             'reporter_id'   => $user->id,
+            'source'        => 'internal',
             'technician_id' => $isClaimedImmediately ? $user->id : null,
             'complaint'     => $data['complaint'],
             'urgency'       => $data['urgency'],
             'status'        => $status,
             'progress'      => $status === 'selesai' ? 100 : ($status === 'diproses' ? 50 : 0),
-            'due_at'        => now()->addDays($dueDays),
+            'due_at'        => $dueAt,
             'started_at'    => $isClaimedImmediately ? now() : null,
             'finished_at'   => $status === 'selesai' ? now() : null,
         ]);
@@ -231,15 +235,17 @@ class ReportController extends Controller
         $this->authorizeTicket($ticket);
 
         $data = $request->validate([
-            'machine_name' => 'required|string|max:120',
-            'machine_code' => 'nullable|string|max:50',
-            'location'     => 'nullable|string|max:120',
-            'complaint'    => 'required|string|max:1000',
-            'urgency'      => 'required|in:rendah,sedang,tinggi',
-            'status'       => 'nullable|in:dilaporkan,ditugaskan,diproses,selesai',
-            'action'       => 'nullable|string|max:255',
-            'spareparts'   => 'nullable|string|max:255',
-            'files.*'      => 'nullable|file|mimes:jpg,jpeg,png,webp,mp4,mov|max:30720',
+            'machine_name'      => 'required|string|max:120',
+            'machine_code'      => 'nullable|string|max:50',
+            'location'          => 'nullable|string|max:120',
+            'complaint'         => 'required|string|max:1000',
+            'urgency'           => 'required|in:rendah,sedang,tinggi',
+            'status'            => 'nullable|in:dilaporkan,ditugaskan,diproses,selesai',
+            'sla_unpredictable' => 'nullable|boolean',
+            'due_at'            => 'nullable|date',
+            'action'            => 'nullable|string|max:255',
+            'spareparts'        => 'nullable|string|max:255',
+            'files.*'           => 'nullable|file|mimes:jpg,jpeg,png,webp,mp4,mov|max:30720',
         ], [
             'machine_name.required' => 'Nama mesin wajib diisi.',
             'complaint.required'    => 'Deskripsi keluhan wajib diisi.',
@@ -254,11 +260,19 @@ class ReportController extends Controller
         $newStatus = $data['status'] ?? $ticket->status;
         $statusChanged = $newStatus !== $ticket->status;
 
+        $dueAt = $ticket->due_at;
+        if ($request->boolean('sla_unpredictable')) {
+            $dueAt = null;
+        } elseif (!empty($data['due_at'])) {
+            $dueAt = \Illuminate\Support\Carbon::parse($data['due_at']);
+        }
+
         $ticket->update([
             'machine_id'  => $machine->id,
             'complaint'   => $data['complaint'],
             'urgency'     => $data['urgency'],
             'status'      => $newStatus,
+            'due_at'      => $dueAt,
             'action'      => $data['action'] ?? $ticket->action,
             'spareparts'  => $data['spareparts'] ?? $ticket->spareparts,
             'started_at'  => in_array($newStatus, ['diproses', 'selesai']) ? ($ticket->started_at ?? now()) : $ticket->started_at,

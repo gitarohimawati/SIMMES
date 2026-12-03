@@ -46,7 +46,25 @@
   </div>
   <div class="tiny" style="margin-top:10px">Mesin</div><b>{{ $ticket->machine->label }} · {{ $ticket->machine->location }}</b>
   <p class="muted" style="margin-top:6px">{{ $ticket->complaint }}</p>
-  <div style="margin-top:6px">@include('partials.chip', ['v' => $ticket->urgency])</div>
+  <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12.5px">
+    <div>
+      <span class="muted">Pelapor:</span> <b>{{ $ticket->reporter_display }}</b>
+      @if ($ticket->reporter_department)
+        <span class="muted">({{ $ticket->reporter_department }})</span>
+      @endif
+      @if ($ticket->is_public_report)
+        <span class="chip" style="background:#eff6ff;color:#1d4ed8;font-size:10px;padding:1px 6px;margin-left:4px">Laporan Langsung (Homepage)</span>
+      @endif
+    </div>
+    @if ($ticket->reporter_contact)
+      <div class="tiny muted" style="margin-top:2px">Kontak Pelapor: <b>{{ $ticket->reporter_contact }}</b></div>
+    @endif
+    @if ($ticket->reporter_notes)
+      <div class="tiny" style="color:var(--r800);margin-top:4px"><b>Keterangan Pelapor:</b> {{ $ticket->reporter_notes }}</div>
+    @endif
+    <div class="tiny muted" style="margin-top:4px">SLA Waktu Perbaikan: <b>{{ $ticket->sla_display }}</b></div>
+  </div>
+  <div style="margin-top:8px">@include('partials.chip', ['v' => $ticket->urgency])</div>
 </div>
 
 <div class="tcard">
@@ -98,9 +116,12 @@
   </ul>
   @if ($isMine && !$done)
   <form method="POST" action="{{ route('teknisi.tugas.progress', $ticket) }}" style="margin-top:14px">@csrf
-    <input class="input" name="action" placeholder="Tindakan (mis. Ganti bearing)" value="{{ $ticket->action }}">
-    <input class="input" name="spareparts" placeholder="Sparepart (opsional)" value="{{ $ticket->spareparts }}" style="margin-top:8px">
-    <textarea class="textarea" name="note" rows="2" placeholder="Catatan progress…" style="margin-top:8px" required></textarea>
+    <label class="f" style="margin-top:0">Tindakan Perbaikan</label>
+    <input class="input" name="action" value="{{ $ticket->action }}">
+    <label class="f" style="margin-top:10px">Suku Cadang / Sparepart <span class="tiny muted">(opsional)</span></label>
+    <input class="input" name="spareparts" value="{{ $ticket->spareparts }}">
+    <label class="f" style="margin-top:10px">Catatan Progress</label>
+    <textarea class="textarea" name="note" rows="2" required></textarea>
     <button class="btn ghost block" style="margin-top:10px">Tambahkan progress</button>
   </form>
   @endif

@@ -9,6 +9,9 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="theme-color" content="#b1002c">
   <title>@yield('title', 'Teknisi') · SIMMES</title>
+  <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v=2">
+  <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
+  <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/simmes.css') }}?v={{ filemtime(public_path('css/simmes.css')) }}">

@@ -102,6 +102,11 @@ WA_TARGET_PHONE=628xxxxxxxxxx
 
 Perintah pengingat tersedia sebagai `php artisan simmes:reminders`. Aplikasi menjadwalkannya di `routes/console.php`; agar scheduler Laravel berjalan di server, aktifkan pemanggilan `php artisan schedule:run` setiap menit melalui cron atau Task Scheduler. Perintah memeriksa jadwal H-7, H-1, hari-H, dan terlambat. Untuk jadwal yang memiliki teknisi dan konfigurasi gateway, pengingat dikirim melalui WhatsApp; hasil juga dicatat di log.
 
+## Dokumentasi Basis Data (ERD)
+
+Rancangan arsitektur basis data, relasi relasional, dan kamus data lengkap tersedia pada:
+👉 [Dokumentasi ERD Lengkap (docs/ERD.md)](docs/ERD.md)
+
 ## Struktur utama
 
 ```text

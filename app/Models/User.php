@@ -17,6 +17,8 @@ class User extends Authenticatable
         'name',
         'nik',
         'email',
+        'google_id',
+        'avatar',
         'password',
         'role',
         'status',
@@ -45,27 +47,20 @@ class User extends Authenticatable
     }
 
     /**
-     * Generate NIK otomatis sesuai peran (misal: TEK001, MGR001).
+     * Generate NIK angka unik jika diperlukan (misal: 1001, 1002).
      */
     public static function nextNik(string|Role $role): string
     {
-        $roleValue = $role instanceof Role ? $role->value : $role;
-        $prefix = in_array(strtolower((string) $roleValue), ['manajemen', 'manager']) ? 'MGR' : 'TEK';
-
-        $latest = static::where('nik', 'LIKE', "{$prefix}%")
-            ->pluck('nik')
-            ->map(function ($val) use ($prefix) {
-                return (int) substr($val, strlen($prefix));
-            })
+        $maxNumeric = static::pluck('nik')
+            ->filter(fn ($val) => is_string($val) && preg_match('/^\d+$/', $val))
+            ->map(fn ($val) => (int) $val)
             ->max();
 
-        $nextNumber = ($latest && $latest >= 1) ? $latest + 1 : 1;
-        $nik = sprintf('%s%03d', $prefix, $nextNumber);
-        while (static::where('nik', $nik)->exists()) {
+        $nextNumber = ($maxNumeric && $maxNumeric >= 1000) ? $maxNumeric + 1 : 1001;
+        while (static::where('nik', (string) $nextNumber)->exists()) {
             $nextNumber++;
-            $nik = sprintf('%s%03d', $prefix, $nextNumber);
         }
 
-        return $nik;
+        return (string) $nextNumber;
     }
 }

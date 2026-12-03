@@ -67,12 +67,14 @@ class TicketReportController extends Controller
     public function store(Request $r)
     {
         $d = $r->validate([
-            'machine_name' => 'required|string|max:120',
-            'machine_code' => 'nullable|string|max:50',
-            'location'     => 'nullable|string|max:120',
-            'complaint'    => 'required|max:1000',
-            'urgency'      => 'required|in:rendah,sedang,tinggi',
-            'files.*'      => 'nullable|file|mimes:jpg,jpeg,png,webp,mp4,mov|max:30720',
+            'machine_name'      => 'required|string|max:120',
+            'machine_code'      => 'nullable|string|max:50',
+            'location'          => 'nullable|string|max:120',
+            'complaint'         => 'required|max:1000',
+            'urgency'           => 'required|in:rendah,sedang,tinggi',
+            'sla_unpredictable' => 'nullable|boolean',
+            'due_at'            => 'nullable|date',
+            'files.*'           => 'nullable|file|mimes:jpg,jpeg,png,webp,mp4,mov|max:30720',
         ], [
             'machine_name.required' => 'Nama mesin wajib diisi.',
             'complaint.required'    => 'Deskripsi keluhan wajib diisi.',
@@ -85,15 +87,21 @@ class TicketReportController extends Controller
         );
         $user = $r->user();
 
+        $dueAt = null;
+        if (!$r->boolean('sla_unpredictable') && !empty($d['due_at'])) {
+            $dueAt = \Illuminate\Support\Carbon::parse($d['due_at']);
+        }
+
         $ticket = Ticket::create([
             'code'          => Ticket::nextCode(),
             'machine_id'    => $machine->id,
             'reporter_id'   => $user->id,
+            'source'        => 'internal',
             'technician_id' => null, // Tugas terbuka: siapa cepat dia dapat!
             'complaint'     => $d['complaint'],
             'urgency'       => $d['urgency'],
             'status'        => 'dilaporkan',
-            'due_at'        => now()->addDays(['tinggi' => 1, 'sedang' => 3, 'rendah' => 7][$d['urgency']]),
+            'due_at'        => $dueAt,
         ]);
         foreach ($r->file('files', []) as $f) {
             TicketMedia::create([

@@ -13,7 +13,7 @@ class TicketController extends Controller
 {
     public function index(Request $r)
     {
-        $q = Ticket::with(['machine', 'technician', 'media', 'logs']);
+        $q = Ticket::with(['machine', 'technician', 'reporter', 'media', 'logs']);
 
         if ($s = $r->q) {
             $q->where(fn ($w) => $w->where('code', 'like', "%$s%")
@@ -63,7 +63,7 @@ class TicketController extends Controller
 
         $ticket->update([
             'technician_id' => $tech->id,
-            'due_at'        => $data['due_at'] ?? now()->addDays($ticket->urgency === 'tinggi' ? 1 : 3),
+            'due_at'        => $data['due_at'] ?? $ticket->due_at,
             'status'        => $ticket->status === 'dilaporkan' ? 'ditugaskan' : $ticket->status,
         ]);
         $ticket->log('Ditugaskan', $tech->name);
@@ -134,9 +134,10 @@ class TicketController extends Controller
             'complaint'     => 'required|string|max:1000',
             'urgency'       => 'required|in:rendah,sedang,tinggi',
             'status'        => 'required|in:dilaporkan,ditugaskan,diproses,selesai',
-            'technician_id' => 'nullable|exists:users,id',
-            'due_at'        => 'nullable|date',
-            'started_at'    => 'nullable|date',
+            'technician_id'     => 'nullable|exists:users,id',
+            'sla_unpredictable' => 'nullable|boolean',
+            'due_at'            => 'nullable|date',
+            'started_at'        => 'nullable|date',
             'finished_at'   => 'nullable|date',
             'progress'      => 'nullable|integer|min:0|max:100',
             'action'        => 'nullable|string|max:255',
@@ -145,6 +146,11 @@ class TicketController extends Controller
 
         $oldTechId = $ticket->technician_id;
         $oldStatus = $ticket->status;
+
+        if ($r->boolean('sla_unpredictable')) {
+            $data['due_at'] = null;
+        }
+        unset($data['sla_unpredictable']);
 
         if ($data['status'] === 'selesai') {
             $data['finished_at'] = $data['finished_at'] ?? $ticket->finished_at ?? now();

@@ -22,25 +22,25 @@
       <input type="hidden" name="machine_id" id="quick_sched_machine_id">
       <div style="position:relative">
         <label class="f" style="margin:0 0 6px">Nama Mesin <span style="color:var(--r600)">*</span></label>
-        <input class="input" name="machine_name" id="quick_sched_machine_name" value="{{ old('machine_name') }}" placeholder="Ketik nama mesin (misal: AC, Press, Pompa)..." autocomplete="off" required>
+        <input class="input" name="machine_name" id="quick_sched_machine_name" value="{{ old('machine_name') }}" autocomplete="off" required>
         <div id="quick_sched_machine_results" class="quick-suggest-popup" style="display:none"></div>
       </div>
 
       <div class="grid g2" style="gap:12px">
         <div>
           <label class="f" style="margin:0 0 6px">Kode Mesin</label>
-          <input class="input" name="machine_code" id="quick_sched_machine_code" value="{{ old('machine_code') }}" placeholder="Opsional">
+          <input class="input" name="machine_code" id="quick_sched_machine_code" value="{{ old('machine_code') }}">
         </div>
         <div>
           <label class="f" style="margin:0 0 6px">Lokasi Mesin</label>
-          <input class="input" name="location" id="quick_sched_location" value="{{ old('location') }}" placeholder="Opsional">
+          <input class="input" name="location" id="quick_sched_location" value="{{ old('location') }}">
         </div>
       </div>
 
       <div class="grid g2" style="gap:12px">
         <div>
           <label class="f" style="margin:0 0 6px">Jenis / Tugas Perawatan <span style="color:var(--r600)">*</span></label>
-          <input class="input" name="task" value="{{ old('task') }}" placeholder="Contoh: Pelumasan bearing & cek suhu" required>
+          <input class="input" name="task" value="{{ old('task') }}" required>
         </div>
         <div>
           <label class="f" style="margin:0 0 6px">Tipe Pemeliharaan</label>
@@ -54,7 +54,7 @@
       <div class="grid g2" style="gap:12px">
         <div>
           <label class="f" style="margin:0 0 6px">Interval Siklus (bulan)</label>
-          <input class="input" type="number" min="1" max="60" name="interval_months" value="{{ old('interval_months', 3) }}" placeholder="3">
+          <input class="input" type="number" min="1" max="60" name="interval_months" value="{{ old('interval_months', 3) }}">
         </div>
         <div>
           <label class="f" style="margin:0 0 6px">Tanggal Jatuh Tempo <span style="color:var(--r600)">*</span></label>

@@ -22,7 +22,7 @@ class HomeController extends Controller
         ];
 
         // Tugas perbaikan saya: tugas yang baru di-acc/diambil berada di paling atas, yang selesai turun ke bawah
-        $priority = Ticket::with('machine')->where('technician_id', $u->id)
+        $priority = Ticket::with(['machine', 'reporter'])->where('technician_id', $u->id)
             ->orderByRaw("CASE WHEN status = 'selesai' THEN 1 ELSE 0 END ASC")
             ->orderByRaw("CASE WHEN status = 'selesai' THEN finished_at ELSE COALESCE(started_at, updated_at, created_at) END DESC")
             ->take(6)->get();
@@ -55,7 +55,7 @@ class HomeController extends Controller
             'n' => Ticket::where('technician_id', $u->id)->whereDate('finished_at', now()->subDays($i))->count(),
         ]);
 
-        $availableTickets = Ticket::with('machine')->whereNull('technician_id')->where('status', '!=', 'selesai')->latest('id')->get();
+        $availableTickets = Ticket::with(['machine', 'reporter'])->whereNull('technician_id')->where('status', '!=', 'selesai')->latest('id')->get();
         $availableCount = $availableTickets->count();
         $latestAvailable = $availableTickets->first();
 

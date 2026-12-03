@@ -167,10 +167,11 @@ class WhatsAppService
     public static function buildTicketMessage(Ticket $ticket, User $tech): string
     {
         $ticket->loadMissing(['machine', 'reporter']);
-        $due = $ticket->due_at ? $ticket->due_at->translatedFormat('d F Y, H:i') : '-';
+        $due = $ticket->sla_display;
         $appUrl = config('app.url', url('/'));
         $taskUrl = "{$appUrl}/teknisi/tugas/{$ticket->id}";
-        $reporterName = $ticket->reporter?->name ?? 'Operator / Pengawas';
+        $reporterName = $ticket->reporter_display . ($ticket->reporter_department ? " ({$ticket->reporter_department})" : '');
+        $notesLine = $ticket->reporter_notes ? "📝 *Ket. Pelapor :* {$ticket->reporter_notes}\n" : '';
 
         // 1. Jika tiket dibuat dari agenda maintenance rutin
         if ($ticket->type === 'rutin') {
@@ -212,7 +213,8 @@ class WhatsAppService
             . "📍 *Area / Lokasi:* {$ticket->machine->location}\n"
             . "⚠️ *Tingkat Urgensi :* {$urgencyLabel}\n"
             . "👤 *Pelapor      :* {$reporterName}\n"
-            . "⏰ *Batas Waktu  :* {$due} WIB\n"
+            . $notesLine
+            . "⏰ *SLA / Batas  :* {$due}\n"
             . "━━━━━━━━━━━━━━━━━━━━━\n\n"
             . "💥 *Gejala / Kendala Kerusakan:*\n"
             . "\"{$ticket->complaint}\"\n\n"
@@ -405,10 +407,11 @@ class WhatsAppService
     public static function buildBroadcastMessage(Ticket $ticket): string
     {
         $ticket->loadMissing(['machine', 'reporter']);
-        $due = $ticket->due_at ? $ticket->due_at->translatedFormat('d F Y, H:i') : '-';
+        $due = $ticket->sla_display;
         $baseUrl = rtrim(config('app.url') ?: url('/'), '/');
         $claimUrl = "{$baseUrl}/teknisi/tugas/{$ticket->id}";
-        $reporterName = $ticket->reporter?->name ?? 'Operator Lapangan';
+        $reporterName = $ticket->reporter_display . ($ticket->reporter_department ? " ({$ticket->reporter_department})" : '');
+        $notesLine = $ticket->reporter_notes ? "📝 *Ket. Pelapor :* {$ticket->reporter_notes}\n" : '';
 
         $urgencyBadges = [
             'tinggi' => '🔴 TINGGI (Segera Tangani)',
@@ -427,7 +430,8 @@ class WhatsAppService
             . "📍 *Area / Lokasi:* {$ticket->machine->location}\n"
             . "⚠️ *Tingkat Urgensi :* {$urgencyLabel}\n"
             . "👤 *Pelapor      :* {$reporterName}\n"
-            . "⏰ *Batas Waktu  :* {$due} WIB\n"
+            . $notesLine
+            . "⏰ *SLA / Batas  :* {$due}\n"
             . "━━━━━━━━━━━━━━━━━━━━━\n\n"
             . "💥 *Keluhan Kerusakan:*\n"
             . "\"{$ticket->complaint}\"\n\n"

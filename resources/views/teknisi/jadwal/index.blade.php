@@ -228,13 +228,13 @@
         @csrf
         <div>
           <label class="f" style="margin:0 0 6px">Suku Cadang / Bahan yang Digunakan (Opsional)</label>
-          <input class="input" id="modalInputParts" name="spareparts" placeholder="Contoh: Oli Shell Tellus 46 (5L), Seal O-Ring">
+          <input class="input" id="modalInputParts" name="spareparts">
           <span class="tiny muted" style="display:block;margin-top:3px">Daftar part atau pelumas yang diganti/ditambahkan.</span>
         </div>
 
         <div>
           <label class="f" style="margin:0 0 6px">Catatan Hasil Pemeriksaan & Tindakan</label>
-          <textarea class="input" id="modalInputNotes" name="notes" rows="3" placeholder="Contoh: Rantai telah dilumasi, bearing dibersihkan, kebocoran nihil, mesin beroperasi normal saat uji beban."></textarea>
+          <textarea class="input" id="modalInputNotes" name="notes" rows="3"></textarea>
           <span class="tiny muted" style="display:block;margin-top:3px">Jelaskan kondisi mesin setelah Anda periksa/rawat.</span>
         </div>
 

@@ -22,7 +22,7 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'Email wajib diisi.',
+            'email.required' => 'Email atau NIK wajib diisi.',
             'password.required' => 'Kata sandi wajib diisi.',
         ];
     }

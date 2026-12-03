@@ -5,7 +5,7 @@
 @section('content')
 <form method="GET" class="tcard" style="padding:10px 14px">
   <input type="hidden" name="f" value="{{ $filter }}">
-  <input class="input" style="border:0;padding:6px" name="q" value="{{ request('q') }}" placeholder="Cari kode tiket, nama atau kode mesin...">
+  <input class="input" style="border:0;padding:6px" name="q" value="{{ request('q') }}">
 </form>
 
 <div class="pills">
@@ -47,9 +47,24 @@
       <span class="muted small">{{ $t->complaint }}</span>
     </p>
 
+    <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+      <div>
+        <span class="muted">Pelapor:</span> <b>{{ $t->reporter_display }}</b>
+        @if ($t->reporter_department)
+          <span class="muted">({{ $t->reporter_department }})</span>
+        @endif
+        @if ($t->is_public_report)
+          <span class="chip" style="background:#eff6ff;color:#1d4ed8;font-size:10px;padding:1px 6px;margin-left:4px">Laporan Publik</span>
+        @endif
+      </div>
+      @if ($t->reporter_notes)
+        <div class="tiny" style="color:var(--r800);margin-top:3px"><b>Ket:</b> {{ $t->reporter_notes }}</div>
+      @endif
+    </div>
+
     <div class="row between" style="margin-bottom:12px">
       @include('partials.chip', ['v' => $t->urgency])
-      <span class="tiny muted">Batas: {{ $t->due_at?->translatedFormat('d M H:i') ?? '-' }}</span>
+      <span class="tiny muted">SLA: {{ $t->sla_display }}</span>
     </div>
 
     @if ($t->technician_id === null)

@@ -30,7 +30,7 @@ class TechnicianController extends Controller
     {
         $d = $r->validate([
             'name'       => 'required|string|max:120',
-            'nik'        => 'required|string|max:30|unique:users,nik',
+            'nik'        => ['required', 'regex:/^[0-9]+$/', 'max:30', 'unique:users,nik'],
             'email'      => 'required|email|max:255|unique:users,email',
             'password'   => 'required|string|min:4|max:64',
             'department' => 'nullable|string|max:80',
@@ -38,7 +38,8 @@ class TechnicianController extends Controller
             'whatsapp'   => 'nullable|string|max:25',
         ], [
             'name.required'     => 'Nama lengkap wajib diisi.',
-            'nik.required'      => 'Nomor Induk Karyawan (NIK) wajib diisi manual sesuai standar perusahaan.',
+            'nik.required'      => 'Nomor Induk Karyawan (NIK) wajib diisi.',
+            'nik.regex'         => 'NIK hanya boleh berupa angka tanpa awalan huruf.',
             'nik.unique'        => 'NIK ini sudah terdaftar pada pengguna lain.',
             'email.required'    => 'Alamat email wajib diisi.',
             'email.unique'      => 'Email ini sudah digunakan oleh akun lain.',
@@ -46,7 +47,7 @@ class TechnicianController extends Controller
             'password.min'      => 'Kata sandi minimal 4 karakter.',
         ]);
 
-        $nik = strtoupper(trim($d['nik']));
+        $nik = trim($d['nik']);
         $email = strtolower(trim($d['email']));
         $plainPassword = trim($d['password']);
 

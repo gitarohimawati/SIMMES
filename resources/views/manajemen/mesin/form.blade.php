@@ -15,9 +15,9 @@
     @csrf @if ($machine->exists) @method('PUT') @endif
     <div class="grid g2">
       @php $f = fn($k) => old($k, $machine->$k); @endphp
-      <div><label class="f" style="margin-top:0">Kode mesin</label><input class="input" name="code" value="{{ $f('code') }}" placeholder="MSN-014" required></div>
+      <div><label class="f" style="margin-top:0">Kode mesin</label><input class="input" name="code" value="{{ $f('code') }}" required></div>
       <div><label class="f" style="margin-top:0">Nama mesin</label><input class="input" name="name" value="{{ $f('name') }}" required></div>
-      <div><label class="f">Kategori</label><input class="input" name="category" value="{{ $f('category') }}" placeholder="Mesin produksi"></div>
+      <div><label class="f">Kategori</label><input class="input" name="category" value="{{ $f('category') }}"></div>
       <div><label class="f">Tipe / model</label><input class="input" name="model" value="{{ $f('model') }}"></div>
       <div><label class="f">Nomor seri (S/N)</label><input class="input" name="serial_number" value="{{ $f('serial_number') }}"></div>
       <div><label class="f">Tanggal beli</label><input class="input" type="date" name="purchase_date" value="{{ old('purchase_date', $machine->purchase_date?->format('Y-m-d')) }}"></div>

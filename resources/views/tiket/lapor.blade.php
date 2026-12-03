@@ -20,7 +20,7 @@
   @include('partials.machine-picker')
 
   <label class="f" style="margin-top:14px">Keluhan</label>
-  <textarea class="textarea" name="complaint" rows="4" placeholder="Jelaskan masalah mesin…" required>{{ old('complaint') }}</textarea>
+  <textarea class="textarea" name="complaint" rows="4" required>{{ old('complaint') }}</textarea>
 
   <label class="f">Tingkat urgensi</label>
   <div class="urg">
@@ -28,6 +28,8 @@
       <label><input type="radio" name="urgency" value="{{ $v }}" @checked(old('urgency', 'sedang') === $v)><span>{{ $l }}</span></label>
     @endforeach
   </div>
+
+  @include('partials.sla-input', ['slaUid' => 'lapor'])
 
   <label class="f">Foto atau video</label>
   <label class="dash" for="lapor-file-input" style="min-height:90px;cursor:pointer">

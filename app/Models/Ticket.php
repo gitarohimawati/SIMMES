@@ -29,6 +29,26 @@ class Ticket extends Model
         return $this->is_overdue ? 'terlambat' : $this->status;
     }
 
+    public function getIsPublicReportAttribute(): bool
+    {
+        return $this->source === 'homepage' || ($this->reporter_id === null && !empty($this->reporter_name));
+    }
+
+    public function getReporterDisplayAttribute(): string
+    {
+        if ($this->reporter) {
+            return $this->reporter->name;
+        }
+        return $this->reporter_name ?: 'Pelapor Lapangan';
+    }
+
+    public function getSlaDisplayAttribute(): string
+    {
+        return $this->due_at
+            ? $this->due_at->translatedFormat('d M Y, H:i') . ' WIB'
+            : 'Belum bisa diprediksi';
+    }
+
     public static function nextCode(): string
     {
         $n = (int) static::max('id') + 1;

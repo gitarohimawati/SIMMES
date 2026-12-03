@@ -18,29 +18,29 @@
       <div class="grid g2" style="gap:12px">
         <div>
           <label class="f" style="margin:0 0 6px">Kode Mesin <span style="color:var(--r600)">*</span></label>
-          <input class="input" name="code" value="{{ old('code') }}" placeholder="Contoh: MSN-015" required style="text-transform:uppercase">
+          <input class="input" name="code" value="{{ old('code') }}" required style="text-transform:uppercase">
         </div>
         <div>
           <label class="f" style="margin:0 0 6px">Nama Mesin <span style="color:var(--r600)">*</span></label>
-          <input class="input" name="name" value="{{ old('name') }}" placeholder="Contoh: Mesin Press Hidrolik 2" required>
+          <input class="input" name="name" value="{{ old('name') }}" required>
         </div>
       </div>
 
       <div class="grid g2" style="gap:12px">
         <div>
           <label class="f" style="margin:0 0 6px">Kategori</label>
-          <input class="input" name="category" value="{{ old('category') }}" placeholder="Contoh: Mesin Produksi">
+          <input class="input" name="category" value="{{ old('category') }}">
         </div>
         <div>
           <label class="f" style="margin:0 0 6px">Tipe / Model</label>
-          <input class="input" name="model" value="{{ old('model') }}" placeholder="Contoh: HP-50T">
+          <input class="input" name="model" value="{{ old('model') }}">
         </div>
       </div>
 
       <div class="grid g2" style="gap:12px">
         <div>
           <label class="f" style="margin:0 0 6px">Nomor Seri (S/N)</label>
-          <input class="input" name="serial_number" value="{{ old('serial_number') }}" placeholder="Contoh: SN-2024-8891">
+          <input class="input" name="serial_number" value="{{ old('serial_number') }}">
         </div>
         <div>
           <label class="f" style="margin:0 0 6px">Tanggal Beli</label>
@@ -51,17 +51,17 @@
       <div class="grid g2" style="gap:12px">
         <div>
           <label class="f" style="margin:0 0 6px">Servis Terakhir (Opsional)</label>
-          <input class="input" type="date" name="last_service_at" value="{{ old('last_service_at') }}" placeholder="Tanggal servis sebelumnya">
+          <input class="input" type="date" name="last_service_at" value="{{ old('last_service_at') }}">
         </div>
         <div>
           <label class="f" style="margin:0 0 6px">Kondisi</label>
-          <input class="input" name="condition" value="{{ old('condition', 'Baik') }}" placeholder="Contoh: Baik / Siap Pakai">
+          <input class="input" name="condition" value="{{ old('condition', 'Baik') }}">
         </div>
       </div>
 
       <div>
         <label class="f" style="margin:0 0 6px">Lokasi Penempatan <span style="color:var(--r600)">*</span></label>
-        <input class="input" name="location" value="{{ old('location') }}" placeholder="Contoh: Produksi A, Lantai 1" required>
+        <input class="input" name="location" value="{{ old('location') }}" required>
       </div>
 
       <div class="grid g2" style="gap:12px">

@@ -41,4 +41,10 @@ return [
         'target' => env('WA_TARGET_PHONE'), // Nomor WA Pengelola/Supervisor (opsional)
     ],
 
+    'google' => [
+        'client_id'     => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect'      => env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),
+    ],
+
 ];

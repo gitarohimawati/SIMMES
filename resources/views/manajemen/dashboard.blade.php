@@ -214,20 +214,26 @@
                 $tLogs[] = ['label' => $l->label, 'note' => $l->note, 'time' => $l->created_at->translatedFormat('d M Y, H:i')];
             }
             $tPayload = [
-                'code'           => $t->code,
-                'machine'        => ['name' => $t->machine?->name ?? 'Mesin', 'code' => $t->machine?->code ?? '-', 'location' => $t->machine?->location ?? '-'],
-                'status'         => $t->status,
-                'display_status' => $t->display_status,
-                'urgency'        => $t->urgency,
-                'date_formatted' => $t->finished_at ? ('Selesai: ' . $t->finished_at->translatedFormat('d M Y, H:i')) : ($t->started_at ? ('Mulai: ' . $t->started_at->translatedFormat('d M Y, H:i')) : ('Masuk: ' . $t->created_at->translatedFormat('d M Y, H:i'))),
-                'complaint'      => $t->complaint,
-                'action'         => $t->action,
-                'spareparts'     => $t->spareparts,
-                'technician'     => $t->technician ? ['name' => $t->technician->name, 'whatsapp' => $t->technician->whatsapp] : null,
-                'wa_url'         => $ticketWaLink,
-                'photos'         => $tPhotos,
-                'logs'           => $tLogs,
-                'show_url'       => route('manajemen.perbaikan.show', [$t, 'from' => 'dashboard']),
+                'code'                => $t->code,
+                'machine'             => ['name' => $t->machine?->name ?? 'Mesin', 'code' => $t->machine?->code ?? '-', 'location' => $t->machine?->location ?? '-'],
+                'status'              => $t->status,
+                'display_status'      => $t->display_status,
+                'urgency'             => $t->urgency,
+                'date_formatted'      => $t->finished_at ? ('Selesai: ' . $t->finished_at->translatedFormat('d M Y, H:i')) : ($t->started_at ? ('Mulai: ' . $t->started_at->translatedFormat('d M Y, H:i')) : ('Masuk: ' . $t->created_at->translatedFormat('d M Y, H:i'))),
+                'complaint'           => $t->complaint,
+                'action'              => $t->action,
+                'spareparts'          => $t->spareparts,
+                'reporter_display'    => $t->reporter_display,
+                'reporter_department' => $t->reporter_department,
+                'reporter_contact'    => $t->reporter_contact,
+                'reporter_notes'      => $t->reporter_notes,
+                'is_public'           => $t->is_public_report,
+                'sla_display'         => $t->sla_display,
+                'technician'          => $t->technician ? ['name' => $t->technician->name, 'whatsapp' => $t->technician->whatsapp] : null,
+                'wa_url'              => $ticketWaLink,
+                'photos'              => $tPhotos,
+                'logs'                => $tLogs,
+                'show_url'            => route('manajemen.perbaikan.show', [$t, 'from' => 'dashboard']),
             ];
           @endphp
           <tr>
@@ -246,6 +252,18 @@
               <div style="font-weight:500;color:var(--ink);max-width:280px;line-height:1.4" title="{{ $t->complaint }}">
                 {{ Str::limit($t->complaint, 55) }}
               </div>
+              <div class="tiny muted" style="margin-top:3px">
+                Pelapor: <b>{{ $t->reporter_display }}</b>
+                @if ($t->reporter_department)
+                  <span>({{ $t->reporter_department }})</span>
+                @endif
+                @if ($t->is_public_report)
+                  <span class="chip" style="background:#eff6ff;color:#1d4ed8;font-size:10px;padding:1px 6px;margin-left:3px">Publik</span>
+                @endif
+              </div>
+              @if ($t->reporter_notes)
+                <div class="tiny" style="color:var(--r800);margin-top:2px">Ket: {{ Str::limit($t->reporter_notes, 50) }}</div>
+              @endif
               @if ($t->technician)
                 <div class="tiny muted" style="margin-top:3px;display:flex;align-items:center;gap:5px">
                   <span>Teknisi: <b>{{ $t->technician->name }}</b></span>
@@ -313,20 +331,26 @@
               $mLogs[] = ['label' => $l->label, 'note' => $l->note, 'time' => $l->created_at->translatedFormat('d M Y, H:i')];
           }
           $mPayload = [
-              'code'           => $t->code,
-              'machine'        => ['name' => $t->machine?->name ?? 'Mesin', 'code' => $t->machine?->code ?? '-', 'location' => $t->machine?->location ?? '-'],
-              'status'         => $t->status,
-              'display_status' => $t->display_status,
-              'urgency'        => $t->urgency,
-              'date_formatted' => $t->finished_at ? ('Selesai: ' . $t->finished_at->translatedFormat('d M Y, H:i')) : ($t->started_at ? ('Mulai: ' . $t->started_at->translatedFormat('d M Y, H:i')) : ('Masuk: ' . $t->created_at->translatedFormat('d M Y, H:i'))),
-              'complaint'      => $t->complaint,
-              'action'         => $t->action,
-              'spareparts'     => $t->spareparts,
-              'technician'     => $mTech ? ['name' => $mTech->name, 'whatsapp' => $mTech->whatsapp] : null,
-              'wa_url'         => $mWaLink,
-              'photos'         => $mPhotos,
-              'logs'           => $mLogs,
-              'show_url'       => route('manajemen.perbaikan.show', [$t, 'from' => 'dashboard']),
+              'code'                => $t->code,
+              'machine'             => ['name' => $t->machine?->name ?? 'Mesin', 'code' => $t->machine?->code ?? '-', 'location' => $t->machine?->location ?? '-'],
+              'status'              => $t->status,
+              'display_status'      => $t->display_status,
+              'urgency'             => $t->urgency,
+              'date_formatted'      => $t->finished_at ? ('Selesai: ' . $t->finished_at->translatedFormat('d M Y, H:i')) : ($t->started_at ? ('Mulai: ' . $t->started_at->translatedFormat('d M Y, H:i')) : ('Masuk: ' . $t->created_at->translatedFormat('d M Y, H:i'))),
+              'complaint'           => $t->complaint,
+              'action'              => $t->action,
+              'spareparts'          => $t->spareparts,
+              'reporter_display'    => $t->reporter_display,
+              'reporter_department' => $t->reporter_department,
+              'reporter_contact'    => $t->reporter_contact,
+              'reporter_notes'      => $t->reporter_notes,
+              'is_public'           => $t->is_public_report,
+              'sla_display'         => $t->sla_display,
+              'technician'          => $mTech ? ['name' => $mTech->name, 'whatsapp' => $mTech->whatsapp] : null,
+              'wa_url'              => $mWaLink,
+              'photos'              => $mPhotos,
+              'logs'                => $mLogs,
+              'show_url'            => route('manajemen.perbaikan.show', [$t, 'from' => 'dashboard']),
           ];
         @endphp
         <div class="dash-m-card border-red">
@@ -351,6 +375,15 @@
           <div class="dash-m-desc-box">
             <span class="tiny muted" style="display:block;margin-bottom:3px;font-weight:700">Kendala:</span>
             {{ $t->complaint }}
+            <div class="tiny muted" style="margin-top:5px">
+              Pelapor: <b>{{ $t->reporter_display }}</b>{{ $t->reporter_department ? ' ('.$t->reporter_department.')' : '' }}
+              @if ($t->is_public_report)
+                · <b style="color:#1d4ed8">Laporan Publik</b>
+              @endif
+            </div>
+            @if ($t->reporter_notes)
+              <div class="tiny" style="margin-top:3px;color:var(--r800)">Ket: {{ $t->reporter_notes }}</div>
+            @endif
           </div>
 
           <div class="dash-m-meta-row">

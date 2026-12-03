@@ -35,6 +35,7 @@
   <div class="card" style="text-align:left;padding:18px 22px;margin-bottom:18px">
     <div class="row between"><span class="muted">Nomor tiket</span><b>{{ $ticket->code }}</b></div>
     <div class="row between" style="margin:8px 0"><span class="muted">Mesin</span><b>{{ $ticket->machine->label }}</b></div>
+    <div class="row between" style="margin-bottom:8px"><span class="muted">SLA Perbaikan</span><b>{{ $ticket->sla_display }}</b></div>
     <div class="row between"><span class="muted">Status</span>@include('partials.chip', ['v' => $ticket->status])</div>
   </div>
   @php

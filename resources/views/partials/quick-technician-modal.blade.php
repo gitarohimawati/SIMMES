@@ -64,11 +64,11 @@
       <div class="grid g2" style="gap:12px">
         <div>
           <label class="f" style="margin:0 0 6px">Departemen</label>
-          <input class="input" name="department" value="Maintenance" placeholder="Maintenance" required>
+          <input class="input" name="department" value="Maintenance" required>
         </div>
         <div>
           <label class="f" style="margin:0 0 6px">Bagian / Spesialisasi</label>
-          <input class="input" name="bagian" placeholder="Pilih atau ketik" list="quickSpesialisasiList">
+          <input class="input" name="bagian" list="quickSpesialisasiList">
           <datalist id="quickSpesialisasiList">
             <option value="Mekanik">
             <option value="Kelistrikan & Otomasi">

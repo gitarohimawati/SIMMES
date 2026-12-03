@@ -72,11 +72,11 @@
         <div class="grid g2" style="gap:12px">
           <div>
             <label class="f" style="margin:0 0 6px">Departemen</label>
-            <input class="input" name="department" value="{{ old('department', 'Maintenance') }}" placeholder="Maintenance" required>
+            <input class="input" name="department" value="{{ old('department', 'Maintenance') }}" required>
           </div>
           <div>
             <label class="f" style="margin:0 0 6px">Bagian / Spesialisasi</label>
-            <input class="input" name="bagian" value="{{ old('bagian') }}" placeholder="Pilih atau ketik" list="spesialisasiList">
+            <input class="input" name="bagian" value="{{ old('bagian') }}" list="spesialisasiList">
             <datalist id="spesialisasiList">
               <option value="Mekanik">
               <option value="Kelistrikan & Otomasi">

@@ -15,7 +15,7 @@
 </div>
 <form class="filters repair-filters machine-filters" method="GET" autocomplete="off">
   <div class="repair-search-control">
-    <input class="input" type="search" name="q" value="{{ request('q') }}" placeholder="Cari kode, nama, tipe, atau lokasi mesin" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
+    <input class="input" type="search" name="q" value="{{ request('q') }}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
     <button class="btn primary" type="submit">Cari</button>
   </div>
   <select class="select" name="location" onchange="this.form.submit()">

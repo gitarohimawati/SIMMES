@@ -25,7 +25,7 @@
     @endif
 
     <label class="f" style="margin-top:0">Nama Lengkap</label>
-    <input class="input" name="name" value="{{ old('name', $user->name ?? '') }}" placeholder="Nama pengguna" required>
+    <input class="input" name="name" value="{{ old('name', $user->name ?? '') }}" required>
     @error('name')<div class="err">{{ $message }}</div>@enderror
 
     <label class="f">Peran</label>
@@ -35,33 +35,33 @@
     </select>
     @error('role')<div class="err">{{ $message }}</div>@enderror
 
-    <label class="f">NIK <span class="muted small" style="font-weight:normal">(wajib, diisi manual)</span></label>
-    <input class="input" name="nik" value="{{ old('nik', $user->nik ?? '') }}" placeholder="Contoh: TEK011" required>
+    <label class="f">NIK <span class="muted small" style="font-weight:normal">(hanya angka)</span></label>
+    <input class="input" name="nik" inputmode="numeric" value="{{ old('nik', $user->nik ?? '') }}" required>
     @error('nik')<div class="err">{{ $message }}</div>@enderror
 
     <label class="f">Kata Sandi <span class="muted small" style="font-weight:normal">{{ $editing ? '(kosongkan jika tidak diubah)' : '(wajib)' }}</span></label>
-    <input class="input" type="text" name="password" value="" placeholder="Minimal 4 karakter" {{ $editing ? '' : 'required' }}>
+    <input class="input" type="text" name="password" value="" {{ $editing ? '' : 'required' }}>
     @error('password')<div class="err">{{ $message }}</div>@enderror
 
     <label class="f">Email (Akun Login)</label>
-    <input class="input" type="email" name="email" value="{{ old('email', $user->email ?? '') }}" placeholder="teknisi@gmail.com" required>
+    <input class="input" type="email" name="email" value="{{ old('email', $user->email ?? '') }}" required>
     @error('email')<div class="err">{{ $message }}</div>@enderror
 
     <label class="f">Departemen</label>
-    <input class="input" name="department" value="{{ old('department', $user->department ?? 'Maintenance') }}" placeholder="Maintenance / Produksi" required>
+    <input class="input" name="department" value="{{ old('department', $user->department ?? 'Maintenance') }}" required>
     @error('department')<div class="err">{{ $message }}</div>@enderror
 
     <label class="f">Bagian / Spesialisasi</label>
-    <input class="input" name="bagian" value="{{ old('bagian', $user->bagian ?? '') }}" placeholder="">
+    <input class="input" name="bagian" value="{{ old('bagian', $user->bagian ?? '') }}">
 
     <label class="f">Jabatan / Posisi</label>
-    <input class="input" name="job_title" value="{{ old('job_title', $user->job_title ?? '') }}" placeholder="">
+    <input class="input" name="job_title" value="{{ old('job_title', $user->job_title ?? '') }}">
 
     <label class="f">Lokasi Penempatan Kerja</label>
-    <input class="input" name="work_location" value="{{ old('work_location', $user->work_location ?? '') }}" placeholder="">
+    <input class="input" name="work_location" value="{{ old('work_location', $user->work_location ?? '') }}">
 
     <label class="f">Nomor WhatsApp</label>
-    <input class="input" name="whatsapp" value="{{ old('whatsapp', $user->whatsapp ?? '') }}" placeholder="Contoh: 081234567890 atau 6281234567890">
+    <input class="input" name="whatsapp" value="{{ old('whatsapp', $user->whatsapp ?? '') }}">
     @error('whatsapp')<div class="err">{{ $message }}</div>@enderror
     <div class="tiny muted" style="margin-top:4px">Nomor WhatsApp teknisi untuk menerima broadcast notifikasi perbaikan mesin & tugas secara otomatis.</div>
 

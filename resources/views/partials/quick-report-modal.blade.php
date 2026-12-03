@@ -24,22 +24,22 @@
     <div style="padding:20px 24px;display:grid;gap:14px">
       <div style="position:relative">
         <label class="f" style="margin:0 0 6px">Nama Mesin <span style="color:var(--r600)">*</span></label>
-        <input class="input" name="machine_name" id="quick_machine_name" value="{{ old('machine_name') }}" placeholder="Ketik nama mesin (misal: AC, Press, Pompa)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" required>
+        <input class="input" name="machine_name" id="quick_machine_name" value="{{ old('machine_name') }}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" required>
         <div id="quick_machine_results" class="quick-suggest-popup" style="display:none"></div>
       </div>
       <div class="grid g2" style="gap:12px">
         <div>
-          <label class="f" style="margin:0 0 6px">Kode Mesin</label>
-          <input class="input" name="machine_code" id="quick_machine_code" value="{{ old('machine_code') }}" placeholder="Opsional" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
+          <label class="f" style="margin:0 0 6px">Kode Mesin <span class="tiny muted">(opsional)</span></label>
+          <input class="input" name="machine_code" id="quick_machine_code" value="{{ old('machine_code') }}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
         </div>
         <div>
-          <label class="f" style="margin:0 0 6px">Lokasi</label>
-          <input class="input" name="location" id="quick_location" value="{{ old('location') }}" placeholder="Opsional" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
+          <label class="f" style="margin:0 0 6px">Lokasi <span class="tiny muted">(opsional)</span></label>
+          <input class="input" name="location" id="quick_location" value="{{ old('location') }}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
         </div>
       </div>
       <div>
         <label class="f" style="margin:0 0 6px">Keluhan <span style="color:var(--r600)">*</span></label>
-        <textarea class="textarea" name="complaint" rows="3" placeholder="Jelaskan masalah mesin..." required>{{ old('complaint') }}</textarea>
+        <textarea class="textarea" name="complaint" rows="3" required>{{ old('complaint') }}</textarea>
       </div>
       <div>
         <label class="f" style="margin:0 0 6px">Tingkat Urgensi</label>
@@ -48,6 +48,9 @@
             <label><input type="radio" name="urgency" value="{{ $value }}" @checked(old('urgency', 'sedang') === $value)><span>{{ $label }}</span></label>
           @endforeach
         </div>
+      </div>
+      <div>
+        @include('partials.sla-input', ['slaUid' => 'quick'])
       </div>
       <div>
         <label class="f" style="margin:0 0 6px">Foto atau Video <span class="tiny muted">(opsional)</span></label>

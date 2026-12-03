@@ -187,13 +187,13 @@
     <div style="display:grid;gap:12px">
       <div>
         <label class="f" style="margin:0 0 6px">Suku Cadang / Bahan yang Digunakan (Opsional)</label>
-        <input class="input" name="spareparts" value="{{ old('spareparts', $jadwal->spareparts) }}" placeholder="Contoh: Oli Shell Tellus 46 (5L), Seal O-Ring">
+        <input class="input" name="spareparts" value="{{ old('spareparts', $jadwal->spareparts) }}">
         <span class="tiny muted" style="display:block;margin-top:3px">Daftar part atau pelumas yang diganti/ditambahkan.</span>
       </div>
 
       <div>
         <label class="f" style="margin:0 0 6px">Catatan Hasil Pemeriksaan & Tindakan</label>
-        <textarea class="input" name="notes" rows="3" placeholder="Contoh: Rantai telah dilumasi, bearing dibersihkan, kebocoran oli nihil, mesin berjalan normal saat uji beban.">{{ old('notes', $jadwal->notes) }}</textarea>
+        <textarea class="input" name="notes" rows="3">{{ old('notes', $jadwal->notes) }}</textarea>
         <span class="tiny muted" style="display:block;margin-top:3px">Jelaskan kondisi mesin setelah Anda periksa/rawat.</span>
       </div>
 

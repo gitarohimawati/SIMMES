@@ -12,7 +12,7 @@
       </div>
       <div id="availableTicketsText" class="tiny" style="color:var(--ink2);margin-top:4px">
         @if (isset($latestAvailable) && $latestAvailable)
-          <span>Tiket <b>{{ $latestAvailable->code }}</b> ({{ $latestAvailable->machine?->name ?? 'Mesin' }}) menunggu teknisi.</span>
+          <span>Tiket <b>{{ $latestAvailable->code }}</b> ({{ $latestAvailable->machine?->name ?? 'Mesin' }}) menunggu teknisi. Pelapor: <b>{{ $latestAvailable->reporter_display }}</b>{{ $latestAvailable->reporter_department ? ' ('.$latestAvailable->reporter_department.')' : '' }}.</span>
         @else
           <span>Siapa cepat dia dapat. Ambil tugas sekarang sebelum teknisi lain.</span>
         @endif

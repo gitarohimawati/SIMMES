@@ -11,7 +11,7 @@
 </div>
 <form class="filters repair-filters" method="GET" autocomplete="off">
   <div class="repair-search-control">
-    <input class="input" type="search" name="q" value="{{ request('q') }}" placeholder="Cari kode tiket, mesin, atau keluhan" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
+    <input class="input" type="search" name="q" value="{{ request('q') }}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
     <button class="btn primary" type="submit">Cari</button>
   </div>
   <select class="select" name="status">
@@ -75,19 +75,25 @@
               $tLogs[] = ['label' => $l->label, 'note' => $l->note, 'time' => $l->created_at->translatedFormat('d M Y, H:i')];
           }
           $tPayload = [
-              'code'           => $t->code,
-              'machine'        => ['name' => $t->machine->name, 'code' => $t->machine->code, 'location' => $t->machine->location],
-              'status'         => $t->status,
-              'display_status' => $t->display_status,
-              'urgency'        => $t->urgency,
-              'date_formatted' => $t->finished_at ? ('Selesai: ' . $t->finished_at->translatedFormat('d M Y')) : ($t->started_at ? ('Mulai: ' . $t->started_at->translatedFormat('d M Y')) : ('Dilaporkan: ' . $t->created_at->translatedFormat('d M Y'))),
-              'complaint'      => $t->complaint,
-              'action'         => $t->action,
-              'spareparts'     => $t->spareparts,
-              'technician'     => $t->technician ? ['name' => $t->technician->name, 'whatsapp' => $t->technician->whatsapp] : null,
-              'photos'         => $tPhotos,
-              'logs'           => $tLogs,
-              'show_url'       => route('manajemen.perbaikan.show', $t),
+              'code'                => $t->code,
+              'machine'             => ['name' => $t->machine->name, 'code' => $t->machine->code, 'location' => $t->machine->location],
+              'status'              => $t->status,
+              'display_status'      => $t->display_status,
+              'urgency'             => $t->urgency,
+              'date_formatted'      => $t->finished_at ? ('Selesai: ' . $t->finished_at->translatedFormat('d M Y')) : ($t->started_at ? ('Mulai: ' . $t->started_at->translatedFormat('d M Y')) : ('Dilaporkan: ' . $t->created_at->translatedFormat('d M Y'))),
+              'complaint'           => $t->complaint,
+              'action'              => $t->action,
+              'spareparts'          => $t->spareparts,
+              'reporter_display'    => $t->reporter_display,
+              'reporter_department' => $t->reporter_department,
+              'reporter_contact'    => $t->reporter_contact,
+              'reporter_notes'      => $t->reporter_notes,
+              'is_public'           => $t->is_public_report,
+              'sla_display'         => $t->sla_display,
+              'technician'          => $t->technician ? ['name' => $t->technician->name, 'whatsapp' => $t->technician->whatsapp] : null,
+              'photos'              => $tPhotos,
+              'logs'                => $tLogs,
+              'show_url'            => route('manajemen.perbaikan.show', $t),
           ];
         @endphp
         <tr>
@@ -98,9 +104,22 @@
           <td style="padding:14px">
             <div style="font-weight:700;font-size:14px;color:var(--ink)">{{ $t->machine->label }}</div>
             <div class="tiny muted" style="margin-top:2px">{{ $t->machine->location }}</div>
+            <div class="tiny muted" style="margin-top:3px">
+              Pelapor: <b>{{ $t->reporter_display }}</b>
+              @if ($t->reporter_department)
+                <span>({{ $t->reporter_department }})</span>
+              @endif
+              @if ($t->is_public_report)
+                <span class="chip" style="background:#eff6ff;color:#1d4ed8;font-size:10px;padding:1px 6px;margin-left:3px">Publik</span>
+              @endif
+            </div>
+            @if ($t->reporter_notes)
+              <div class="tiny" style="color:var(--r800);margin-top:2px">Ket: {{ \Illuminate\Support\Str::limit($t->reporter_notes, 45) }}</div>
+            @endif
           </td>
           <td style="padding:14px">
             <div style="font-weight:700;color:var(--ink)">{{ $t->created_at->translatedFormat('d M Y') }}</div>
+            <div class="tiny muted" style="margin-top:2px">SLA: {{ $t->sla_display }}</div>
             @if ($t->finished_at)
               <div class="tiny" style="color:#047857;font-weight:700">Selesai: {{ $t->finished_at->translatedFormat('d M Y') }}</div>
             @elseif ($t->started_at)
@@ -188,19 +207,25 @@
             $tLogs[] = ['label' => $l->label, 'note' => $l->note, 'time' => $l->created_at->translatedFormat('d M Y, H:i')];
         }
         $tPayload = [
-            'code'           => $t->code,
-            'machine'        => ['name' => $t->machine->name, 'code' => $t->machine->code, 'location' => $t->machine->location],
-            'status'         => $t->status,
-            'display_status' => $t->display_status,
-            'urgency'        => $t->urgency,
-            'date_formatted' => $t->finished_at ? ('Selesai: ' . $t->finished_at->translatedFormat('d M Y')) : ($t->started_at ? ('Mulai: ' . $t->started_at->translatedFormat('d M Y')) : ('Dilaporkan: ' . $t->created_at->translatedFormat('d M Y'))),
-            'complaint'      => $t->complaint,
-            'action'         => $t->action,
-            'spareparts'     => $t->spareparts,
-            'technician'     => $t->technician ? ['name' => $t->technician->name, 'whatsapp' => $t->technician->whatsapp] : null,
-            'photos'         => $tPhotos,
-            'logs'           => $tLogs,
-            'show_url'       => route('manajemen.perbaikan.show', $t),
+            'code'                => $t->code,
+            'machine'             => ['name' => $t->machine->name, 'code' => $t->machine->code, 'location' => $t->machine->location],
+            'status'              => $t->status,
+            'display_status'      => $t->display_status,
+            'urgency'             => $t->urgency,
+            'date_formatted'      => $t->finished_at ? ('Selesai: ' . $t->finished_at->translatedFormat('d M Y')) : ($t->started_at ? ('Mulai: ' . $t->started_at->translatedFormat('d M Y')) : ('Dilaporkan: ' . $t->created_at->translatedFormat('d M Y'))),
+            'complaint'           => $t->complaint,
+            'action'              => $t->action,
+            'spareparts'          => $t->spareparts,
+            'reporter_display'    => $t->reporter_display,
+            'reporter_department' => $t->reporter_department,
+            'reporter_contact'    => $t->reporter_contact,
+            'reporter_notes'      => $t->reporter_notes,
+            'is_public'           => $t->is_public_report,
+            'sla_display'         => $t->sla_display,
+            'technician'          => $t->technician ? ['name' => $t->technician->name, 'whatsapp' => $t->technician->whatsapp] : null,
+            'photos'              => $tPhotos,
+            'logs'                => $tLogs,
+            'show_url'            => route('manajemen.perbaikan.show', $t),
         ];
       @endphp
       <div class="dash-m-card border-red">
@@ -225,6 +250,16 @@
         <div class="dash-m-desc-box">
           <span class="tiny muted" style="display:block;margin-bottom:3px;font-weight:700">Kendala:</span>
           {{ $t->complaint }}
+          <div class="tiny muted" style="margin-top:5px">
+            Pelapor: <b>{{ $t->reporter_display }}</b>{{ $t->reporter_department ? ' ('.$t->reporter_department.')' : '' }}
+            @if ($t->is_public_report)
+              · <b style="color:#1d4ed8">Laporan Publik</b>
+            @endif
+          </div>
+          @if ($t->reporter_notes)
+            <div class="tiny" style="margin-top:2px;color:var(--r800)">Ket: {{ $t->reporter_notes }}</div>
+          @endif
+          <div class="tiny muted" style="margin-top:2px">SLA: <b>{{ $t->sla_display }}</b></div>
         </div>
 
         <div class="dash-m-meta-row">

@@ -11,17 +11,14 @@
 
 <div class="machine-picker-container" id="machine-picker-root" style="position:relative">
   <input type="hidden" name="machine_id" id="machine_id" value="{{ $initId }}">
-  <div class="row between" style="margin-bottom:6px">
-    <label class="f" style="margin:0;font-weight:700">Nama Mesin</label>
-  </div>
+  <label class="f" for="machine_name" style="margin:0 0 6px;font-weight:700">Nama Mesin <span style="color:var(--r600)">*</span></label>
 
-  <div style="position:relative">
+  <div>
     <div style="position:relative;display:flex;align-items:center">
       <input class="input" 
              id="machine_name" 
              name="machine_name" 
-             value="{{ $initName }}" 
-             placeholder="Cari nama mesin"
+             value="{{ $initName }}"
              autocomplete="off" 
              required
              style="padding-right:38px">
@@ -31,10 +28,10 @@
               title="Hapus pencarian">✕</button>
     </div>
 
-    {{-- Dropdown Hasil Pencarian Berkategori --}}
+    {{-- Hasil Pencarian Mesin Terdaftar (Tampil hanya jika ada kecocokan di database) --}}
     <div id="machine-dropdown-menu" 
          class="machine-dropdown-card"
-         style="display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1.5px solid var(--r300);border-radius:16px;box-shadow:0 14px 34px -8px rgba(0,0,0,0.18);z-index:999;max-height:340px;overflow-y:auto;padding:10px">
+         style="display:none;position:relative;margin-top:8px;background:#fff;border:1.5px solid var(--r300);border-radius:14px;box-shadow:0 8px 20px -6px rgba(15,23,42,0.12);z-index:20;max-height:240px;overflow-y:auto;padding:10px">
       
       {{-- Bar Kategori / Filter Cepat --}}
       <div id="machine-category-chips" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line);scrollbar-width:none">
@@ -50,29 +47,13 @@
 
       {{-- Wadah Daftar Mesin Berkategori --}}
       <div id="machine-results-list" style="display:none"></div>
-
-      {{-- Pesan Jika Mesin Baru (Tidak Ada di Database) --}}
-      <div id="machine-not-found" style="display:none;padding:14px;background:#fef2f2;border-radius:12px;border:1px solid #fecaca;margin-top:4px">
-        <div style="display:flex;align-items:flex-start;gap:8px">
-          <span style="font-size:16px;color:#dc2626">✨</span>
-          <div style="flex:1">
-            <b style="font-size:13px;color:#991b1b;display:block">Mesin Belum Terdaftar di Database</b>
-            <div class="tiny" style="color:#7f1d1d;margin-top:2px">
-              Mesin <b id="not-found-term"></b> akan otomatis dibuat sebagai mesin baru di sistem.
-            </div>
-          </div>
-          <button type="button" class="btn-action primary" id="btn-use-new-machine" style="font-size:11.5px;padding:4px 10px">
-            Gunakan Nama Ini
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 
   {{-- Badge Info Mesin yang Sedang Terpilih --}}
   <div id="selected-machine-badge" 
-       style="{{ $initName ? 'display:flex' : 'display:none' }};align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:8px 12px;margin-top:8px">
-    <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#166534">
+       style="{{ $initName ? 'display:flex' : 'display:none' }};align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:8px 12px;margin-top:8px">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#166534">
       <span style="font-weight:800;color:#15803d">✓ Mesin Terpilih:</span>
       <span id="badge-machine-name" style="font-weight:700">{{ $initName }}</span>
       <span id="badge-machine-type" class="badge-code" style="font-size:11px;background:#dcfce7;color:#15803d;border-color:#bbf7d0">
@@ -87,15 +68,15 @@
   @error('machine_name') <div class="err">{{ $message }}</div> @enderror
 
   {{-- Input Kode Mesin & Lokasi --}}
-  <div class="row" style="gap:10px;margin-top:12px">
-    <div style="flex:1">
-      <label class="f" style="margin-top:0">Kode Mesin (Opsional)</label>
-      <input class="input" id="machine_code" name="machine_code" value="{{ $initCode }}" placeholder="MSN-014">
+  <div class="grid g2" style="gap:12px;margin-top:12px;align-items:end">
+    <div>
+      <label class="f" for="machine_code" style="margin-top:0">Kode Mesin <span class="tiny muted">(opsional)</span></label>
+      <input class="input" id="machine_code" name="machine_code" value="{{ $initCode }}">
       @error('machine_code') <div class="err">{{ $message }}</div> @enderror
     </div>
-    <div style="flex:1">
-      <label class="f" style="margin-top:0">Lokasi Mesin</label>
-      <input class="input" id="location" name="location" value="{{ $initLoc }}" placeholder="Produksi">
+    <div>
+      <label class="f" for="location" style="margin-top:0">Lokasi Mesin <span class="tiny muted">(opsional)</span></label>
+      <input class="input" id="location" name="location" value="{{ $initLoc }}">
       @error('location') <div class="err">{{ $message }}</div> @enderror
     </div>
   </div>
@@ -167,10 +148,7 @@
   const dropdown = document.getElementById('machine-dropdown-menu');
   const resultsList = document.getElementById('machine-results-list');
   const hint = document.getElementById('machine-search-hint');
-  const notFound = document.getElementById('machine-not-found');
-  const notFoundTerm = document.getElementById('not-found-term');
   const btnClear = document.getElementById('btn-clear-machine');
-  const btnUseNew = document.getElementById('btn-use-new-machine');
   const badge = document.getElementById('selected-machine-badge');
   const badgeName = document.getElementById('badge-machine-name');
   const badgeType = document.getElementById('badge-machine-type');
@@ -178,10 +156,9 @@
 
   if (!input || !dropdown) return;
 
-  // 2. Tampilkan dropdown ketika input diklik / fokus
+  // Tampilkan daftar mesin yang sudah ada di database saat fokus / mengetik
   input.addEventListener('focus', function() {
-    if (this.value.trim().length >= 2) {
-      dropdown.style.display = 'block';
+    if (this.value.trim().length >= 1) {
       renderResults();
     }
   });
@@ -191,8 +168,7 @@
     btnChange.addEventListener('click', function() {
       input.focus();
       input.select();
-      if (input.value.trim().length >= 2) {
-        dropdown.style.display = 'block';
+      if (input.value.trim().length >= 1) {
         renderResults();
       }
     });
@@ -204,13 +180,11 @@
     if (btnClear) {
       btnClear.style.display = this.value.trim() ? 'block' : 'none';
     }
-    if (this.value.trim().length >= 2) {
-      dropdown.style.display = 'block';
+    if (this.value.trim().length >= 1) {
       renderResults();
     } else {
       dropdown.style.display = 'none';
       resultsList.style.display = 'none';
-      notFound.style.display = 'none';
     }
   });
 
@@ -227,16 +201,6 @@
     });
   }
 
-  // Tombol gunakan mesin baru
-  if (btnUseNew) {
-    btnUseNew.addEventListener('click', function(e) {
-      e.preventDefault();
-      if (idInput) idInput.value = '';
-      dropdown.style.display = 'none';
-      updateBadge(input.value.trim(), 'Mesin Baru Ditambahkan');
-    });
-  }
-
   // Tutup dropdown jika klik di luar
   document.addEventListener('click', function(e) {
     if (!document.getElementById('machine-picker-root').contains(e.target)) {
@@ -244,22 +208,18 @@
     }
   });
 
-  // Render hasil pencarian dengan sorting & grouping kategori
+  // Render hasil pencarian jika ada di database; jika tidak ada, biarkan tersembunyi agar mesin baru langsung tersimpan saat submit
   function renderResults() {
     const q = input.value.trim().toLowerCase();
 
-    // Sesuai permintaan user:
-    // "ketika di sorting, saya ingin ketika shotingnya itu tidak semua tampil yang ada di database,
-    // tapi ketika memasukkan kata kunci baru keluar nama mesin dengan tipe yang sesuai bisa di buat perkategori"
-    if (q.length < 2) {
+    if (q.length < 1) {
+      dropdown.style.display = 'none';
       resultsList.style.display = 'none';
-      notFound.style.display = 'none';
       return;
     }
 
-    hint.style.display = 'none';
+    if (hint) hint.style.display = 'none';
 
-    // Filter mesin sesuai query & kategori
     const filtered = machinesData.filter(m => {
       const nameMatch = (m.name || '').toLowerCase().includes(q);
       const codeMatch = (m.code || '').toLowerCase().includes(q);
@@ -271,13 +231,12 @@
     });
 
     if (filtered.length === 0) {
+      dropdown.style.display = 'none';
       resultsList.style.display = 'none';
-      notFound.style.display = 'block';
-      notFoundTerm.textContent = input.value.trim();
       return;
     }
 
-    notFound.style.display = 'none';
+    dropdown.style.display = 'block';
     resultsList.style.display = 'block';
     resultsList.innerHTML = '';
 

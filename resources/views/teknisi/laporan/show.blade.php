@@ -11,8 +11,26 @@
     <b style="font-size:18px;color:var(--r700)">{{ $ticket->machine->name }}</b>
     @include('partials.chip', ['v' => $ticket->display_status])
   </div>
-  <div class="tiny" style="color:var(--ink2);margin-bottom:12px">
+  <div class="tiny" style="color:var(--ink2);margin-bottom:10px">
     Kode Mesin: <b>{{ $ticket->machine->code }}</b> · Lokasi: <b>{{ $ticket->machine->location }}</b>
+  </div>
+
+  <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:12px;font-size:12.5px">
+    <div>
+      <span class="muted">Pelapor:</span> <b>{{ $ticket->reporter_display }}</b>
+      @if ($ticket->reporter_department)
+        <span class="muted">({{ $ticket->reporter_department }})</span>
+      @endif
+      @if ($ticket->is_public_report)
+        <span class="chip" style="background:#eff6ff;color:#1d4ed8;font-size:10px;padding:1px 6px;margin-left:3px">Laporan Langsung (Homepage)</span>
+      @endif
+    </div>
+    @if ($ticket->reporter_contact)
+      <div class="tiny muted" style="margin-top:2px">Kontak: <b>{{ $ticket->reporter_contact }}</b></div>
+    @endif
+    @if ($ticket->reporter_notes)
+      <div class="tiny" style="color:var(--r800);margin-top:3px"><b>Keterangan Pelapor:</b> {{ $ticket->reporter_notes }}</div>
+    @endif
   </div>
 
   <div class="row between" style="border-top:1px solid var(--line);padding-top:10px">
@@ -21,8 +39,8 @@
       @include('partials.chip', ['v' => $ticket->urgency])
     </div>
     <div style="text-align:right">
-      <span class="tiny" style="display:block">Batas Waktu</span>
-      <b>{{ $ticket->due_at ? $ticket->due_at->translatedFormat('d M Y') : '-' }}</b>
+      <span class="tiny" style="display:block">SLA Waktu Perbaikan</span>
+      <b>{{ $ticket->sla_display }}</b>
     </div>
   </div>
 </div>

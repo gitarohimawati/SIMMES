@@ -20,39 +20,24 @@ class RegisterController extends Controller
     public function store(RegisterRequest $request): RedirectResponse
     {
         $roleEnum = Role::from($request->string('role')->toString());
-        $prefix = $roleEnum === Role::Manajemen ? 'MGR' : 'TEK';
-
-        // Auto-generate NIK unik sesuai peran (misal: TEK002, MGR002)
-        $latest = User::where('nik', 'LIKE', "{$prefix}%")
-            ->pluck('nik')
-            ->map(function ($val) use ($prefix) {
-                return (int) substr($val, strlen($prefix));
-            })
-            ->max();
-
-        $nextNumber = ($latest && $latest >= 1) ? $latest + 1 : 1;
-        $nik = sprintf('%s%03d', $prefix, $nextNumber);
-        while (User::where('nik', $nik)->exists()) {
-            $nextNumber++;
-            $nik = sprintf('%s%03d', $prefix, $nextNumber);
-        }
+        $nik = trim($request->string('nik')->toString());
 
         // Format nomor WhatsApp jika memungkinkan
         $rawWa = trim($request->string('whatsapp')->toString());
         $cleanWa = \App\Services\WhatsAppService::normalizeNumber($rawWa) ?? $rawWa;
 
         $user = User::create([
-            'name' => trim($request->string('name')->toString()),
-            'nik' => $nik,
-            'email' => strtolower(trim($request->string('email')->toString())),
+            'name'     => trim($request->string('name')->toString()),
+            'nik'      => $nik,
+            'email'    => strtolower(trim($request->string('email')->toString())),
             'whatsapp' => $cleanWa,
             'password' => $request->string('password')->toString(), // di-hash otomatis oleh cast
-            'role' => $roleEnum,
-            'status' => AccountStatus::Aktif, // langsung aktif, tanpa persetujuan manajemen
+            'role'     => $roleEnum,
+            'status'   => AccountStatus::Aktif,
         ]);
 
         return redirect()
             ->route('login')
-            ->with('status', "Pendaftaran berhasil! Akun kamu sudah aktif. Silakan masuk menggunakan Email ({$user->email}) dan kata sandi Anda.");
+            ->with('status', "Pendaftaran berhasil! Akun {$user->role->label()} dengan NIK {$user->nik} sudah aktif. Silakan masuk menggunakan Email atau NIK Anda.");
     }
 }

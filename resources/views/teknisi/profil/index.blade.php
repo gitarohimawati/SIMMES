@@ -23,16 +23,16 @@
     @method('PUT')
 
     <label class="f" style="margin-top:0">Nama Pengguna</label>
-    <input class="input" name="name" type="text" value="{{ old('name', $u->name) }}" placeholder="" required>
+    <input class="input" name="name" type="text" value="{{ old('name', $u->name) }}" required>
     @error('name')<div class="err">{{ $message }}</div>@enderror
 
     <label class="f" style="margin-top:14px">Nomor WhatsApp Aktif</label>
     <div style="position:relative">
-      <input class="input" name="whatsapp" type="tel" value="{{ old('whatsapp', $u->whatsapp) }}" placeholder="Contoh: 08123456789" required>
+      <input class="input" name="whatsapp" type="tel" value="{{ old('whatsapp', $u->whatsapp) }}" required>
     </div>
 
     <label class="f" style="margin-top:14px">Bagian / Unit Kerja</label>
-    <input class="input" name="bagian" value="{{ old('bagian', $u->bagian) }}" placeholder="">
+    <input class="input" name="bagian" value="{{ old('bagian', $u->bagian) }}">
 
     <div class="profil-actions-centered" style="margin-top:22px">
       <button type="submit" class="btn primary btn-profil-save" style="min-width:240px;justify-content:center;padding:12px 24px;font-size:14px;font-weight:700;border-radius:12px">
