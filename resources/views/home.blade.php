@@ -141,10 +141,10 @@
       border-bottom: 1px solid #f1f5f9;
     }
     .hc-nav-inner {
-      max-width: 1380px;
+      max-width: 1220px;
       width: 100%;
       margin: 0 auto;
-      padding: 16px 40px;
+      padding: 12px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -153,30 +153,30 @@
     .hc-brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
       color: var(--hc-ink);
       font-weight: 800;
-      font-size: 20px;
+      font-size: 17.5px;
       letter-spacing: -0.3px;
     }
     .hc-brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
       color: #fff;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 14px;
     }
     .hc-brand-accent { color: var(--hc-red); }
 
     .hc-menu {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
     .hc-menu a,
     .hc-menu button {
@@ -186,9 +186,9 @@
       text-decoration: none;
       color: #475569;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 6px 2px;
+      padding: 5px 2px;
       cursor: pointer;
       transition: color .15s, border-color .15s;
     }
@@ -199,15 +199,15 @@
       border-bottom-color: var(--hc-red);
     }
 
-    /* MAIN 2-COLUMN SPLIT LAYOUT (LEBIH LEBAR & PROPORSIONAL DI DESKTOP) */
+    /* MAIN 2-COLUMN SPLIT LAYOUT (UKURAN NORMAL APLIKASI DESKTOP) */
     .hc-shell {
-      max-width: 1380px;
+      max-width: 1220px;
       width: 100%;
       margin: 0 auto;
-      padding: 48px 40px 64px;
+      padding: 36px 32px 56px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 64px;
+      gap: 48px;
       align-items: center;
       position: relative;
       z-index: 2;
@@ -218,15 +218,15 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 16px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid #e2e8f0;
       background: #fff;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: #334155;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
     .hc-live-dot {
       width: 8px;
@@ -236,68 +236,68 @@
       box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
     }
     .hc-title {
-      margin: 0 0 18px;
+      margin: 0 0 14px;
       font-family: 'Poppins', 'Inter', sans-serif;
-      font-size: clamp(34px, 4.1vw, 54px);
-      line-height: 1.12;
-      font-weight: 800;
+      font-size: clamp(24px, 2.5vw, 32px);
+      line-height: 1.24;
+      font-weight: 700;
       color: #18181b;
-      letter-spacing: -1px;
+      letter-spacing: -0.5px;
     }
     .hc-title .accent { color: var(--hc-red); }
     .hc-desc {
-      margin: 0 0 28px;
-      font-size: 16px;
-      line-height: 1.7;
+      margin: 0 0 22px;
+      font-size: 14px;
+      line-height: 1.6;
       color: #475569;
-      max-width: 600px;
+      max-width: 520px;
     }
 
     /* BUTTON LAPOR LANGSUNG DI BAWAH QUOTES JUDUL */
     .hc-cta-row {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .hc-btn-cta {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 15px 30px;
+      gap: 8px;
+      padding: 11px 22px;
       border: 0;
       border-radius: 999px;
       background: var(--hc-red);
       color: #fff;
       font-family: inherit;
-      font-weight: 800;
-      font-size: 15px;
+      font-weight: 700;
+      font-size: 13.5px;
       cursor: pointer;
       text-decoration: none;
-      box-shadow: 0 14px 28px -8px rgba(200, 16, 46, 0.52);
+      box-shadow: 0 10px 22px -8px rgba(200, 16, 46, 0.45);
       transition: transform .15s, background .15s;
     }
     .hc-btn-cta:hover {
       background: var(--hc-red-dark);
       color: #fff;
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
     .hc-cta-note {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #64748b;
       font-weight: 500;
     }
 
-    /* KOLOM KANAN: KARTU LOGIN PAGE BERSIH & LEGA */
+    /* KOLOM KANAN: KARTU LOGIN PAGE BERSIH & PROPORSIONAL */
     .hc-login-card {
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid #e2e8f0;
-      border-radius: 24px;
-      box-shadow: 0 24px 54px -22px rgba(15, 23, 42, 0.16);
-      padding: 34px 36px 28px;
-      max-width: 500px;
+      border-radius: 18px;
+      box-shadow: 0 20px 44px -20px rgba(15, 23, 42, 0.14);
+      padding: 26px 28px 22px;
+      max-width: 430px;
       width: 100%;
       margin-left: auto;
     }
@@ -305,40 +305,40 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 6px;
+      gap: 10px;
+      margin-bottom: 4px;
     }
     .hc-login-head h2 {
       margin: 0;
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 700;
       color: var(--hc-ink);
     }
     .hc-login-sub {
-      margin: 0 0 20px;
-      font-size: 13.5px;
+      margin: 0 0 16px;
+      font-size: 12.5px;
       color: var(--hc-muted);
-      line-height: 1.55;
+      line-height: 1.5;
     }
     .hc-field {
-      margin-bottom: 16px;
+      margin-bottom: 13px;
     }
     .hc-field label {
       display: block;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 600;
       color: #334155;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .hc-input {
       width: 100%;
-      height: 46px;
-      padding: 0 14px;
-      border-radius: 12px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
       border: 1.5px solid #e2e8f0;
       background: #f8fafc;
       font: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--hc-ink);
       outline: none;
       transition: border-color .15s, background .15s, box-shadow .15s;
@@ -346,14 +346,14 @@
     .hc-input:focus {
       background: #fff;
       border-color: var(--hc-red);
-      box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.12);
+      box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
     }
     .hc-pw-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
-    .hc-pw-wrap .hc-input { padding-right: 44px; }
+    .hc-pw-wrap .hc-input { padding-right: 40px; }
     .hc-pw-toggle {
       position: absolute;
       right: 10px;
@@ -365,42 +365,42 @@
       place-items: center;
       padding: 4px;
     }
-    .hc-pw-toggle svg { width: 18px; height: 18px; }
+    .hc-pw-toggle svg { width: 17px; height: 17px; }
     .hc-login-btn {
       width: 100%;
-      height: 48px;
+      height: 42px;
       border: 0;
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--hc-red);
       color: #fff;
-      font-weight: 800;
-      font-size: 15px;
+      font-weight: 700;
+      font-size: 13.5px;
       cursor: pointer;
-      box-shadow: 0 10px 22px -8px rgba(200, 16, 46, 0.5);
+      box-shadow: 0 8px 18px -6px rgba(200, 16, 46, 0.42);
       transition: background .15s;
     }
     .hc-login-btn:hover { background: var(--hc-red-dark); }
     .hc-sso-btn {
       width: 100%;
-      height: 46px;
-      border-radius: 12px;
+      height: 40px;
+      border-radius: 10px;
       border: 1.5px solid #e2e8f0;
       background: #fff;
       color: #1e293b;
-      font-weight: 700;
-      font-size: 13.5px;
+      font-weight: 600;
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       transition: border-color .15s, background .15s;
     }
     .hc-sso-btn:hover { border-color: #cbd5e1; background: #f8fafc; }
     .hc-login-foot {
-      margin: 16px 0 0;
+      margin: 14px 0 0;
       text-align: center;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--hc-muted);
     }
     .hc-login-foot a {
@@ -466,9 +466,9 @@
         bottom: 12px;
         opacity: 0.42;
       }
-      .hc-desc { font-size: 14.5px; margin-bottom: 22px; }
-      .hc-btn-cta { width: 100%; justify-content: center; padding: 14px 20px; }
-      .hc-login-card { padding: 22px 18px; border-radius: 18px; }
+      .hc-desc { font-size: 13.5px; margin-bottom: 18px; }
+      .hc-btn-cta { width: 100%; justify-content: center; padding: 11px 18px; font-size: 13.5px; }
+      .hc-login-card { padding: 20px 16px; border-radius: 16px; }
       #publicReportModal .grid.g2 { grid-template-columns: 1fr; }
     }
   </style>
