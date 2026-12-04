@@ -119,8 +119,8 @@
   }
   @media (max-width: 640px) {
     .hc-repair-cluster-tr {
-      width: 132px;
-      height: 132px;
+      width: 155px;
+      height: 155px;
       right: -24px;
       top: 56px;
       opacity: 0.45;
@@ -129,12 +129,12 @@
       width: 195px;
       height: 195px;
       left: -26px;
-      bottom: -18px;
+      bottom: 25px;
       opacity: 0.65;
     }
     .hc-pulse-wave {
       height: 64px;
-      bottom: 12px;
+      bottom: 40px;
       opacity: 0.42;
     }
   }

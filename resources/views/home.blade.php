@@ -139,6 +139,14 @@
       border-radius: 50%;
       background: #16a34a;
       box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+      animation: hc-live-pulse 1.8s ease-out infinite;
+    }
+    @keyframes hc-live-pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16); }
+      50% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.06); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hc-live-dot { animation: none; }
     }
     .hc-title {
       margin: 0 0 18px;
@@ -150,6 +158,7 @@
       letter-spacing: -1px;
     }
     .hc-title .accent { color: var(--hc-red); }
+    .hc-title-mobile-break { display: none; }
     .hc-desc {
       margin: 0 0 28px;
       font-size: 16px;
@@ -336,6 +345,7 @@
       .hc-login-col { display: none; }
       .hc-desc-desktop { display: none; }
       .hc-desc-mobile { display: block; }
+      .hc-title-mobile-break { display: inline; }
       .hc-mobile-guide {
         display: block;
         margin-top: 18px;
@@ -400,15 +410,16 @@
       }
     }
     @media (max-width: 640px) {
+      body.hc-body { height: 100dvh; min-height: 0; overflow: hidden; }
       .hc-nav-inner { padding: 10px 14px; }
       .hc-brand { font-size: 16px; gap: 8px; }
       .hc-brand-logo { width: 28px; height: 28px; font-size: 13px; border-radius: 8px; }
       .hc-menu { gap: 16px; }
       .hc-menu a, .hc-menu button { font-size: 13px; }
-      .hc-shell { flex: 0 0 auto; padding: 32px 16px 60px; gap: 20px; align-content: start; }
+      .hc-shell { flex: 1 1 auto; min-height: 0; padding: 48px 16px 40px; gap: 20px; align-content: start; }
       .hc-live-pill { margin-bottom: 12px; padding: 4px 10px; font-size: 11px; max-width: calc(100% - 92px); }
-      .hc-title { font-size: 30px; line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 10px; }
-      .hc-desc { font-size: 13px; line-height: 1.55; margin-bottom: 16px; }
+      .hc-title { font-size: 39px; line-height: 1.1; letter-spacing: -0.5px; margin-bottom: 10px; }
+      .hc-desc { font-size: 15px; line-height: 1.5; margin-bottom: 16px; }
       .hc-cta-row { align-items: flex-start; }
       .hc-btn-cta { width: 70%; justify-content: flex-start; padding: 11px 12px; gap: 6px; font-size: 12px; font-weight: 700; }
       .hc-cta-note { font-size: 11.5px; width: auto; text-align: left; }
@@ -468,7 +479,7 @@
       </div>
 
       <h1 class="hc-title">
-        Pantau mesin pabrik, <span class="accent">lapor lebih cepat.</span>
+        Pantau mesin<span class="hc-title-mobile-break"><br></span> pabrik, <span class="accent">lapor</span><span class="hc-title-mobile-break"><br></span> <span class="accent">lebih cepat.</span>
       </h1>
 
       <p class="hc-desc hc-desc-desktop">

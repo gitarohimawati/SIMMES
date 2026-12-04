@@ -237,9 +237,9 @@ tbody tr{transition:.15s} tbody tr:hover{background:var(--rose50)}
 .repair-search-control .input{min-width:0;width:100%;flex:1}
 .repair-filters .select{flex:0 1 165px;min-width:145px}
 .repair-reset{white-space:nowrap}
-.tabs-bar.maintenance-tabs-bar{justify-content:center}
+.tabs-bar.maintenance-tabs-bar{justify-content:flex-end}
 .tabs-bar.maintenance-tabs-bar .actions{margin-left:0}
-.tabs-bar.maintenance-tabs-bar .tabs{justify-content:center}
+.tabs-bar.maintenance-tabs-bar .tabs{justify-content:flex-end}
 label.f{display:block;font-weight:700;font-size:13px;color:var(--ink2);margin:16px 0 6px}
 .err{color:var(--r700);font-size:13px;margin-top:6px;font-weight:600}
 .flash{background:linear-gradient(135deg,#fff5f6 0%,#ffe9ec 100%);border:1px solid var(--rose200);border-left:5px solid var(--brand);color:var(--r800);padding:13px 18px;border-radius:14px;margin-bottom:18px;font-weight:600;box-shadow:0 4px 14px -4px rgba(177,0,44,0.15)}
@@ -709,10 +709,10 @@ body.tech{background:var(--surface-low);min-height:100vh}
   .sumbox>div{padding:12px!important}
   .paper .sign{grid-template-columns:1fr 1fr!important;gap:12px!important;text-align:center!important;margin-top:28px!important}
   .sign>div{min-width:0;min-height:130px}
-  .maintenance-tabs-bar{justify-content:center!important;gap:8px!important;flex-wrap:nowrap!important}
-  .maintenance-tabs-bar .tabs{width:auto;justify-content:center;flex-wrap:nowrap;gap:5px}
+  .maintenance-tabs-bar{justify-content:flex-end!important;gap:8px!important;flex-wrap:nowrap!important}
+  .maintenance-tabs-bar .tabs{width:auto;justify-content:flex-end;flex-wrap:nowrap;gap:5px}
   .maintenance-tabs-bar .tabs a{padding:7px 9px!important;font-size:11px!important;white-space:nowrap}
-  .maintenance-tabs-bar .actions{width:auto;justify-content:center;margin:0!important;flex:none}
+  .maintenance-tabs-bar .actions{width:auto;justify-content:flex-end;margin:0!important;flex:none}
   .maintenance-tabs-bar .actions .btn{padding:7px 9px!important;font-size:11px!important;white-space:nowrap}
   .repair-filters{align-items:stretch}
   .repair-search-control{flex-basis:100%;min-width:0}
