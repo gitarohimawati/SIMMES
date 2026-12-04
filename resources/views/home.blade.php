@@ -405,12 +405,13 @@
       .hc-brand-logo { width: 28px; height: 28px; font-size: 13px; border-radius: 8px; }
       .hc-menu { gap: 16px; }
       .hc-menu a, .hc-menu button { font-size: 13px; }
-      .hc-shell { padding: 32px 16px 140px; gap: 20px; align-content: center; }
+      .hc-shell { flex: 0 0 auto; padding: 32px 16px 60px; gap: 20px; align-content: start; }
       .hc-live-pill { margin-bottom: 12px; padding: 4px 10px; font-size: 11px; max-width: calc(100% - 92px); }
-      .hc-title { font-size: 23px; line-height: 1.22; letter-spacing: -0.4px; margin-bottom: 10px; }
+      .hc-title { font-size: 30px; line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 10px; }
       .hc-desc { font-size: 13px; line-height: 1.55; margin-bottom: 16px; }
-      .hc-btn-cta { width: 100%; justify-content: center; padding: 11px 16px; font-size: 13px; font-weight: 700; }
-      .hc-cta-note { font-size: 11.5px; width: 100%; text-align: center; }
+      .hc-cta-row { align-items: flex-start; }
+      .hc-btn-cta { width: 70%; justify-content: flex-start; padding: 11px 12px; gap: 6px; font-size: 12px; font-weight: 700; }
+      .hc-cta-note { font-size: 11.5px; width: auto; text-align: left; }
       .hc-login-card { padding: 18px 16px; border-radius: 16px; }
       .hc-login-head h2 { font-size: 17px; }
       .hc-login-sub { font-size: 12px; margin-bottom: 14px; }
