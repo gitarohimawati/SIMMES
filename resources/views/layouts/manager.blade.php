@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/simmes.css') }}?v={{ filemtime(public_path('css/simmes.css')) }}">
 </head>
-<body>
+<body class="manager-layout">
 @php
   $pendingUsers = \App\Models\User::where('status', 'pending')->count();
   $nav = [
