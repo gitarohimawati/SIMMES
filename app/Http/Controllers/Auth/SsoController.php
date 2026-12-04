@@ -10,6 +10,7 @@ use App\Services\WhatsAppService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Laravel\Socialite\Facades\Socialite;
@@ -36,6 +37,13 @@ class SsoController extends Controller
                 ->redirectUrl(url('/auth/google/callback'))
                 ->user();
         } catch (\Throwable $e) {
+            Log::warning('Google SSO callback gagal.', [
+                'exception' => $e::class,
+                'message' => $e->getMessage(),
+                'host' => $request->getHost(),
+                'secure' => $request->isSecure(),
+            ]);
+
             return redirect()->route('login')->withErrors([
                 'email' => 'Autentikasi Google SSO gagal atau dibatalkan. Silakan coba lagi.',
             ]);
