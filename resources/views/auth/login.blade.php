@@ -53,6 +53,8 @@
     <span>Masuk dengan Google</span>
   </a>
 
+  <p class="alt" style="margin-top:8px">Lupa sandi atau NIK? Masuk dengan akun Google yang emailnya terdaftar di SIMMES. SSO akan mengenali akun Anda tanpa meminta sandi atau NIK.</p>
+
   <p class="alt">Belum punya akun Teknisi / Manajemen? <a href="{{ route('register') }}">Daftar</a></p>
   <p class="alt" style="margin-top:2px"><a href="{{ route('home') }}">&larr; Kembali ke Beranda Pelaporan</a></p>
 </form>

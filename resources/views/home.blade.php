@@ -641,6 +641,8 @@
               <span>Masuk dengan Google</span>
             </a>
 
+            <p class="hc-login-foot" style="margin-top:8px">Lupa sandi atau NIK? Gunakan akun Google dengan email yang terdaftar di SIMMES untuk masuk tanpa mengisi keduanya.</p>
+
             <p class="hc-login-foot">
               Belum punya akun Teknisi / Manajemen? <a href="{{ route('register') }}">Daftar</a>
             </p>

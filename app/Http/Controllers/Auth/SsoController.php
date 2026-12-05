@@ -26,7 +26,7 @@ class SsoController extends Controller
         }
 
         return Socialite::driver('google')
-            ->redirectUrl(url('/auth/google/callback'))
+            ->redirectUrl($this->googleRedirectUrl())
             ->redirect();
     }
 
@@ -34,7 +34,7 @@ class SsoController extends Controller
     {
         try {
             $googleUser = Socialite::driver('google')
-                ->redirectUrl(url('/auth/google/callback'))
+                ->redirectUrl($this->googleRedirectUrl())
                 ->user();
         } catch (\Throwable $e) {
             Log::warning('Google SSO callback gagal.', [
@@ -45,14 +45,25 @@ class SsoController extends Controller
             ]);
 
             return redirect()->route('login')->withErrors([
-                'email' => 'Autentikasi Google SSO gagal atau dibatalkan. Silakan coba lagi.',
+                'email' => 'Autentikasi Google SSO gagal. Coba lagi dan pastikan alamat callback Google sesuai dengan alamat aplikasi.',
             ]);
         }
 
         $email = strtolower(trim((string) $googleUser->getEmail()));
-        $user = User::where('google_id', $googleUser->getId())
-            ->orWhere('email', $email)
-            ->first();
+        $emailVerified = $googleUser->user['verified_email'] ?? null;
+
+        if ($email === '' || $emailVerified === false) {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Google tidak memberikan email terverifikasi. Pastikan Anda memilih akun Google yang benar lalu coba lagi.',
+            ]);
+        }
+
+        // Cari Google ID dahulu agar identitas yang sudah tertaut selalu menunjuk
+        // ke akun yang sama. Fallback email dibuat case-insensitive untuk akun lama.
+        $user = User::where('google_id', $googleUser->getId())->first();
+        if (! $user) {
+            $user = User::whereRaw('LOWER(TRIM(email)) = ?', [$email])->first();
+        }
 
         if ($user) {
             $statusValue = $user->status instanceof AccountStatus ? $user->status->value : (string) $user->status;
@@ -137,5 +148,16 @@ class SsoController extends Controller
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard'));
+    }
+
+    private function googleRedirectUrl(): string
+    {
+        $redirect = trim((string) config('services.google.redirect'));
+
+        // Google requires the same absolute callback URL during redirect and
+        // callback. A relative value is resolved against the current app URL.
+        return preg_match('#^https?://#i', $redirect)
+            ? $redirect
+            : url($redirect !== '' ? $redirect : '/auth/google/callback');
     }
 }
